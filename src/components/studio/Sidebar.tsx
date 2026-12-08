@@ -147,7 +147,7 @@ export function Sidebar() {
     && filters.every((f) => hasCap(m, f)));
 
   return (
-    <aside className="sidebar" aria-label="Ноды и модели" style={{ width }}>
+    <aside id="studio-palette" className="sidebar" aria-label="Ноды и модели" style={{ width }}>
       <div className="search">
         <MagnifyingGlassIcon size={14} aria-hidden className="search-icon" />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Найти модель" aria-label="Поиск модели" />

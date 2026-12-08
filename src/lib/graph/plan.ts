@@ -102,7 +102,7 @@ export function planRun(opts: PlanOptions): PlanResult {
     const node = byId.get(nodeId);
     if (!node || node.type !== "model") return;
     const spec = getModel(node.data.modelId);
-    if (!spec) throw new PlanError(nodeId, "Модель больше недоступна, выбери другую");
+    if (!spec || spec.retired) throw new PlanError(nodeId, "Модель больше недоступна, выбери другую");
     visiting.add(nodeId);
 
     const fan = fans.get(nodeId) ?? 0;
@@ -133,7 +133,10 @@ export function planRun(opts: PlanOptions): PlanResult {
         const src = byId.get(e.source);
         if (src?.type !== "model" || upstream.has(src.id)) continue;
         if (opts.isActive(src.id)) upstream.set(src.id, "wait");
-        else if (opts.mode === "all" || !opts.hasOutput(src.id)) { visit(src.id); upstream.set(src.id, "wait"); }
+        else if (!opts.hasOutput(src.id) || (opts.mode === "all" && !getModel(src.data.modelId)?.retired)) {
+          visit(src.id);
+          upstream.set(src.id, "wait");
+        }
         else upstream.set(src.id, "done");
       }
     }

@@ -2,7 +2,7 @@
  * Pulls every video and image model (plus our text models) from OpenRouter and writes
  * src/lib/models/catalog.json. Run to pick up new models and price changes.
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { OVERRIDES, TEXT_MODELS } from "../src/lib/models/curation";
 import type { CatalogEntry } from "../src/lib/models/types";
 
@@ -47,7 +47,9 @@ async function main() {
       aspectRatios: m.supported_aspect_ratios ?? [],
       durations: m.supported_durations ?? [],
       frameImages: m.supported_frame_images ?? [],
-      audio: !!m.generate_audio,
+      audio: !!m.output_modalities?.find((x: Any) => x.type === "video")?.supported_parameters?.generate_audio,
+      audioDefault: m.generate_audio ?? false,
+      requiredInputs: m.required_input_modalities ?? [],
       seed: !!m.seed,
       upscaleFactor: m.upscale_factor ?? null,
       creativity: m.creativity ?? null,
@@ -86,18 +88,17 @@ async function main() {
     });
   }
 
-  // overrides that point at models OpenRouter no longer lists
-  const ids = new Set([...videos.data, ...images.data].map((m) => m.id).concat(TEXT_MODELS));
-  const stale = Object.keys(OVERRIDES).filter((id) => !ids.has(id));
-
   const file = new URL("../src/lib/models/catalog.json", import.meta.url);
-  writeFileSync(file, JSON.stringify({ syncedAt: new Date().toISOString(), models: out }, null, 2) + "\n");
+  const previous = JSON.parse(readFileSync(file, "utf8")) as { models: CatalogEntry[] };
   const count = (k: string) => out.filter((m) => m.kind === k).length;
   console.log(`catalog: ${count("video")} video, ${count("image")} image, ${count("text")} text models`);
-  if (missing.length || stale.length) {
-    console.warn(`not on OpenRouter anymore: ${[...missing, ...stale].join(", ")}`);
-    process.exitCode = 1;
-  }
+  const current = new Set(out.map((m) => m.id));
+  const retired = previous.models.filter((m) => !current.has(m.id)).map((m) => ({ ...m, retired: true }));
+  const tmp = new URL("./catalog.json.tmp", file);
+  writeFileSync(tmp, JSON.stringify({ syncedAt: new Date().toISOString(), models: [...out, ...retired] }, null, 2) + "\n");
+  renameSync(tmp, file);
+  console.log(`${retired.length} catalog entries retained for saved graphs`);
+  if (missing.length) console.warn(`Text models missing from OpenRouter: ${missing.join(", ")}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

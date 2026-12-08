@@ -1,11 +1,12 @@
 "use client";
 
 import {
-  ImagesSquareIcon, LayoutIcon, MonitorIcon, MoonIcon, SignOutIcon, SunIcon, UserIcon, WalletIcon,
+  ImagesSquareIcon, LayoutIcon, MonitorIcon, MoonIcon, SidebarSimpleIcon, SignOutIcon, SunIcon, UserIcon, WalletIcon,
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/config/brand";
 import { formatKop, formatUsd } from "@/lib/money";
+import { getModel } from "@/lib/models/registry";
 import type { ProjectSummary } from "@/lib/projects";
 import { Agent } from "./Agent";
 import { Projects } from "./Projects";
@@ -92,8 +93,9 @@ function AccountMenu() {
   );
 }
 
-export function TopBar({ graphId, graphName, projects, providerMode }: {
+export function TopBar({ graphId, graphName, projects, providerMode, paletteOpen, togglePalette }: {
   graphId: string; graphName: string; projects: ProjectSummary[]; providerMode: "live" | "mock";
+  paletteOpen: boolean; togglePalette: () => void;
 }) {
   const run = useStudio((s) => s.run);
   const draft = useStudio((s) => s.draft);
@@ -101,7 +103,7 @@ export function TopBar({ graphId, graphName, projects, providerMode }: {
   const setDraft = useStudio((s) => s.setDraft);
   const setPanel = useStudio((s) => s.setPanel);
   const galleryOpen = useStudio((s) => s.galleryOpen);
-  const modelIds = useStudio((s) => s.nodes.filter((n) => n.type === "model").map((n) => n.id).join(","));
+  const modelIds = useStudio((s) => s.nodes.filter((n) => n.type === "model" && !getModel(n.data.modelId)?.retired).map((n) => n.id).join(","));
   const anyBusy = useStudio((s) =>
     Object.keys(s.submitting).length > 0 || Object.keys(s.state).some((id) => isActive(s.state, id)));
   const { mode, setMode } = useTheme();
@@ -110,6 +112,10 @@ export function TopBar({ graphId, graphName, projects, providerMode }: {
   return (
     <header className="topbar">
       <div className="tb-left">
+        <button type="button" className="icon-btn palette-toggle" aria-label="Ноды и модели"
+          aria-expanded={paletteOpen} aria-controls="studio-palette" onClick={togglePalette}>
+          <SidebarSimpleIcon size={18} aria-hidden />
+        </button>
         <a className="tb-home" href="/studio" title="Все задачи и проекты">
           <span className="logo" aria-hidden />
           <span className="brand">{BRAND.name}</span>

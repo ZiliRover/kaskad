@@ -1,14 +1,14 @@
 /**
  * Pre-run cost estimates from OpenRouter's published pricing.
  * Providers bill in different units (seconds, video tokens, megapixels, image tokens),
- * so some estimates are approximate. The actual charge always comes from the
- * provider's `usage.cost` after the run.
+ * so some estimates are approximate. Prefer the provider's `usage.cost` when available.
  */
 import type { ModelSpec, ParamValue, PricingLine } from "./types";
 
 export interface Estimate {
   usd: number | null;   // null = cannot estimate, show "price after run"
   approx: boolean;
+  usesMaxDuration?: boolean;
 }
 
 export interface EstimateContext {
@@ -17,11 +17,24 @@ export interface EstimateContext {
   inputCounts: Record<string, number>;
   /** prompt length in characters, for text models */
   promptChars?: number;
+  inputVideoSeconds?: number;
+  outputSeconds?: number;
 }
 
 const SHORT_SIDE: Record<string, number> = {
-  "480p": 480, "720p": 720, "768p": 768, "1080p": 1080, "1024p": 1024, "1k": 1080, "2k": 1440, "4k": 2160,
+  "360p": 360, "480p": 480, "720p": 720, "768p": 768, "1080p": 1080, "1024p": 1024, "1k": 1080, "2k": 1440, "4k": 2160,
 };
+
+/** Total billable input length, in seconds, for the current video and audio routes. */
+export function inputVideoLimit(spec: ModelSpec): number | undefined {
+  const { pricing } = spec;
+  if (pricing.type === "audio-seconds") return pricing.maxSeconds;
+  if (pricing.type !== "video") return undefined;
+  const keys = Object.keys(pricing.skus);
+  if (keys.some((key) => key.startsWith("input_video_seconds"))) return 45; // HappyWan
+  if (keys.some((key) => key.endsWith("_with_video_input"))) return spec.id.startsWith("bytedance/seedance-2.5") ? 30 : 15;
+  return undefined;
+}
 
 function ratio(ar: string | undefined): number {
   const m = /^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/.exec(ar ?? "");
@@ -34,30 +47,43 @@ function videoEstimate(spec: ModelSpec, skus: Record<string, string>, ctx: Estim
   // price depends on the length/size of a video we only see at run time (edit, upscale)
   if (spec.caps.sourceVideo && ctx.params.duration === undefined) return { usd: null, approx: true };
   const res = String(ctx.params.resolution ?? "720p").toLowerCase();
-  const dur = Number(ctx.params.duration ?? 5);
-  const audio = ctx.params.generate_audio !== false;
+  const requested = Number(ctx.params.duration ?? 5);
+  const auto = requested === -1;
+  const durationParam = spec.params.find((p) => p.key === "duration");
+  const maxDuration = durationParam?.type === "enum" ? Math.max(...durationParam.options.map((o) => Number(o.value))) : 0;
+  const dur = ctx.outputSeconds ?? (auto ? maxDuration : requested);
+  if (!Number.isFinite(dur) || dur <= 0) return { usd: null, approx: true };
+  const audioParam = spec.params.find((p) => p.key === "generate_audio");
+  const audio = ctx.params.generate_audio ?? (audioParam?.type === "boolean" ? audioParam.default : true);
   const frames = (ctx.inputCounts.first_frame ?? 0) + (ctx.inputCounts.last_frame ?? 0);
+  const hasVideo = (ctx.inputCounts.ref_videos ?? 0) + (ctx.inputCounts.source ?? 0) > 0;
+  const inputMax = hasVideo ? inputVideoLimit(spec) : undefined;
+  const inputSeconds = hasVideo ? ctx.inputVideoSeconds ?? inputMax ?? 0 : 0;
+  const usesMaxDuration = (auto && ctx.outputSeconds === undefined) || (inputMax !== undefined && ctx.inputVideoSeconds === undefined);
   const n = (k: string) => (skus[k] !== undefined ? Number(skus[k]) : undefined);
 
-  // ByteDance bills video tokens = width * height * fps * seconds / 1024 (24 fps)
+  // BytePlus estimates tokens from both durations at the output size and 24 fps.
+  // Provider usage can also reflect resolution rounding and minimum token consumption.
   if (n("video_tokens") !== undefined) {
     const short = SHORT_SIDE[res] ?? 720;
     const pixels = short * Math.round(short * ratio(String(ctx.params.aspect_ratio)));
-    const tokens = (pixels * 24 * dur) / 1024;
+    const tokens = (pixels * 24 * (dur + inputSeconds)) / 1024;
     // video references switch Seedance to its "with video input" rate
-    const vIn = (ctx.inputCounts.ref_videos ?? 0) > 0;
     const rate =
-      (vIn ? n(`video_tokens_${res}_with_video_input`) ?? n("video_tokens_with_video_input") : undefined)
+      (hasVideo ? n(`video_tokens_${res}_with_video_input`) ?? n("video_tokens_with_video_input") : undefined)
       ?? n(`video_tokens_${res}`)
       ?? (audio ? n("video_tokens") : n("video_tokens_without_audio") ?? n("video_tokens"))!;
-    return { usd: tokens * rate, approx: true };
+    return { usd: tokens * rate, approx: true, usesMaxDuration };
   }
 
   const mode = frames > 0 ? "image_to_video" : "text_to_video";
-  const audioTag = audio ? "with_audio" : "without_audio";
+  const audioTag = audio || !Object.keys(skus).some((k) => k.startsWith("duration_seconds_without_audio"))
+    ? "with_audio" : "without_audio";
   // most specific SKU wins; audio surcharge SKUs outrank mode/resolution ones
+  const references = (ctx.inputCounts.references ?? 0) + (ctx.inputCounts.ref_videos ?? 0) + (ctx.inputCounts.ref_audio ?? 0);
   const perSecond =
-    n(`duration_seconds_${audioTag}_${res}`)
+    (references ? n(`reference_duration_seconds_${res}`) : undefined)
+    ?? n(`duration_seconds_${audioTag}_${res}`)
     ?? n(`duration_seconds_${audioTag}`)
     ?? n(`${mode}_duration_seconds_${res}`)
     ?? n(`duration_seconds_${res}`)
@@ -67,10 +93,12 @@ function videoEstimate(spec: ModelSpec, skus: Record<string, string>, ctx: Estim
 
   let usd = perSecond * dur;
   const images = frames + (ctx.inputCounts.references ?? 0);
-  usd += images * (n("reference_images") ?? div100(n("cents_per_image_input")) ?? 0);
+  usd += images * (n("reference_images") ?? n("reference_input_images") ?? div100(n("cents_per_image_input")) ?? 0);
+  const inputRate = n(`input_video_seconds_${res}`) ?? n("input_video_seconds");
+  if (inputRate !== undefined) usd += inputRate * inputSeconds;
   const min = div100(n("minimum_cents_per_generation"));
   if (min !== undefined) usd = Math.max(usd, min);
-  return { usd, approx: false };
+  return { usd, approx: usesMaxDuration, usesMaxDuration };
 }
 
 const div100 = (v: number | undefined) => (v === undefined ? undefined : v / 100);
@@ -126,6 +154,11 @@ export function estimate(spec: ModelSpec, ctx: EstimateContext): Estimate {
   if (p.type === "free") return { usd: 0, approx: false };
   if (p.type === "flat") return { usd: p.usd, approx: spec.id.startsWith("kaskad/") };
   if (p.type === "chars") return { usd: Math.max(1, ctx.promptChars ?? 300) * p.usdPerChar, approx: false };
+  if (p.type === "audio-seconds") {
+    const video = (ctx.inputCounts.audio_video ?? 0) > 0;
+    const seconds = ctx.outputSeconds ?? (video ? ctx.inputVideoSeconds : undefined);
+    return { usd: (seconds ?? p.maxSeconds) * (video ? p.videoUsdPerSecond : p.usdPerSecond), approx: seconds === undefined, usesMaxDuration: seconds === undefined };
+  }
   if (p.type === "video") return videoEstimate(spec, p.skus, ctx);
   if (p.type === "image") {
     // one run can return several variants, each billed

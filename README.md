@@ -143,17 +143,19 @@ Shortcuts use physical keys, so they work in any keyboard layout.
 
 ## Models
 
-| Group | Count | Examples |
-| --- | ---: | --- |
-| Video generation | 25 | Seedance 2.0 / 2.5, Veo 3.1, Kling 3.0, Sora 2 Pro, Wan 3.0, Hailuo 3, Runway Gen-4.5 |
-| Video edit and upscale | 3 | FLUX Video Edit, Runway Aleph 2, FLUX Video Upscale |
-| Image generation | 44 | Nano Banana Pro / 2, GPT Image 2, Seedream 5.0, FLUX.2, Qwen Image 3, Recraft V4.1 |
-| Style from references | 5 | Recraft V4 Styles, Ming Image Design Layer |
-| Vector (SVG) | 4 | Recraft V4 / V4.1 Vector |
-| Text | 3 | Gemini 3.8 Flash, Claude Sonnet 5, DeepSeek V4.1 Flash |
-| Local tools | 2 | Last frame from video, Join videos |
+| Group | Examples |
+| --- | --- |
+| Video generation | HappyWan and HappyWan Prime, Seedance 2.5 Flash, Grok Imagine Video 1.5 Lite, Gemini Omni 1.2 Flash, HeyGen Video |
+| Video edit and upscale | FLUX Video Edit, Runway Aleph 2, FLUX Video Upscale |
+| Image generation and editing | GPT Image 2.6, Nano Banana 2.1, FLUX 3 Image Klein, Seedream 5.5, Qwen Image 2.1 Turbo |
+| Style and vector tools | Recraft V4 Styles, Recraft Vector |
+| Text | Gemini 3.8 Flash, Claude Sonnet 5, DeepSeek V4.1 Flash |
+| Audio | Seed Audio 1.5, Grok Voice, MiniMax Speech 2.8, Lyria 3 |
+| Local tools | Extract a frame at a timestamp, extract audio, join videos, add captions |
 
-Refresh the catalog with `npm run models:sync`. `src/lib/models/curation.ts` adds what the catalogs don't publish: display names, which video models accept references, and hidden models.
+Refresh the catalog with `npm run models:sync`. The catalog keeps the ports and settings of retired models so saved graphs still open. To run a retired node again, drop a current model onto it. `src/lib/models/curation.ts` supplies display names, video reference capabilities, and palette exclusions.
+
+For HappyWan and Seedance, estimates account for the length of billable video references. The server measures uploaded clips before reserving funds. When the input or output length is unknown, the estimate uses the model's duration limit. Final charges use the provider cost when available.
 
 ## Project layout
 

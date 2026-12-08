@@ -56,6 +56,7 @@ async function followPayment(id: string, failed: boolean) {
 export function Studio({ graphId, graphName, initialDoc, initialState, providerMode, fx, blockedVendors, account, projects, role, me }: Props) {
   // the store is a browser singleton: fill it on mount, never during server render
   const [ready, setReady] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   useEffect(() => {
     useStudio.getState().init(graphId, initialDoc, initialState, fx);
     useStudio.setState({ blockedVendors, account, role, me });
@@ -81,8 +82,9 @@ export function Studio({ graphId, graphName, initialDoc, initialState, providerM
   return (
     <ReactFlowProvider>
       <div className="app">
-        <TopBar graphId={graphId} graphName={graphName} projects={projects} providerMode={providerMode} />
-        <div className="workspace">
+        <TopBar graphId={graphId} graphName={graphName} projects={projects} providerMode={providerMode}
+          paletteOpen={paletteOpen} togglePalette={() => setPaletteOpen((open) => !open)} />
+        <div className={`workspace${paletteOpen ? " is-palette-open" : ""}`}>
           <Sidebar />
           <main className="canvas">{ready ? <><Canvas /><SelectionBar /></> : null}</main>
           <Gallery />

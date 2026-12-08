@@ -29,13 +29,19 @@ export function ParamField({ spec, value, onChange }: Props) {
     return (
       <label className="param param-wide">
         <span className="param-label">{spec.label}</span>
-        <textarea
+        {spec.key === "frame_time" ? <input
+          className="field nodrag"
+          inputMode="decimal"
+          value={String(value ?? spec.default)}
+          placeholder={spec.placeholder}
+          onChange={(e) => onChange(e.target.value)}
+        /> : <textarea
           className="field nodrag nowheel"
           rows={2}
           value={String(value ?? "")}
           placeholder={spec.placeholder}
           onChange={(e) => onChange(e.target.value)}
-        />
+        />}
       </label>
     );
   }

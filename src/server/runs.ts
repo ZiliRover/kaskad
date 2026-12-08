@@ -1,6 +1,7 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { planRun } from "@/lib/graph/plan";
 import { getModel, isBlocked } from "@/lib/models/registry";
+import { estimate, inputVideoLimit } from "@/lib/models/pricing";
 import type { GraphDoc } from "@/lib/graph/types";
 import { ACTIVE_STATUSES } from "@/lib/jobs";
 import { formatKop } from "@/lib/money";
@@ -9,6 +10,8 @@ import { addHold, balanceKop, holdKop } from "./billing";
 import { db, jobs, outputs, runs } from "./db";
 import { getFx } from "./fx";
 import { blockedVendors } from "./providers";
+import { storagePath } from "./storage";
+import { mediaDuration } from "./tools";
 
 export type CreateRunResult =
   | { ok: true; runId: string; jobCount: number; totalUsd: number; holdKop: number }
@@ -72,6 +75,35 @@ export async function createRun(
     }
     if (!plan.jobs.length) return { ok: false as const, nodeId: targets[0] ?? "", error: "Нода уже генерируется" };
 
+    // Measure uploads before reserving. For upstream jobs whose output can change,
+    // the planner reserves against the model's limit, and the worker checks the actual file.
+    const durations = new Map<string, Promise<number>>();
+    for (const pj of plan.jobs) {
+      const spec = getModel(pj.modelId)!;
+      const ports = pj.input.ports;
+      const audio = spec.pricing.type === "audio-seconds";
+      const limit = inputVideoLimit(spec);
+      if (limit === undefined) continue;
+      const refs = audio ? ports.audio_video ?? [] : [...(ports.source ?? []), ...(ports.ref_videos ?? [])];
+      if (!refs.length || !refs.every((r) => r.type === "file")) continue;
+      try {
+        const seconds = (await Promise.all(refs.map(({ key }) => {
+          if (!durations.has(key)) durations.set(key, mediaDuration(storagePath(key)));
+          return durations.get(key)!;
+        }))).reduce((sum, duration) => sum + duration, 0);
+        if (seconds > limit + 0.05) {
+          return { ok: false as const, nodeId: pj.nodeId, error: `Общая длина входных видео превышает ${limit} с` };
+        }
+        pj.estimate = estimate(spec, {
+          params: pj.input.params, inputVideoSeconds: seconds,
+          inputCounts: Object.fromEntries(Object.entries(ports).map(([key, values]) => [key, values.length])),
+        });
+      } catch {
+        return { ok: false as const, nodeId: pj.nodeId, error: "Не удалось определить длительность входного видео" };
+      }
+    }
+
+    const totalUsd = plan.jobs.reduce((sum, job) => sum + (job.estimate.usd ?? 0), 0);
     const holds = plan.jobs.map((pj) => unlimited ? 0
       : holdKop(pj.estimate.usd, pj.kind, fx, getModel(pj.modelId)?.pricing.type === "free"));
     const need = holds.reduce((a, b) => a + b, 0);
@@ -87,7 +119,7 @@ export async function createRun(
     }
 
     const [run] = await tx.insert(runs)
-      .values({ graphId, estimateUsd: String(plan.totalUsd) })
+      .values({ graphId, estimateUsd: String(totalUsd) })
       .returning({ id: runs.id });
 
     // job ids per node (all items) and per node item; already active jobs count as upstream too
@@ -108,7 +140,7 @@ export async function createRun(
         holdKop: holds[i],
         kind: pj.kind,
         modelId: pj.modelId,
-        input: pj.input,
+        input: { ...pj.input, ...(pj.estimate.usesMaxDuration ? { estimateUsesMaxDuration: true as const } : {}) },
         dependsOn,
         estimateUsd: pj.estimate.usd === null ? null : String(pj.estimate.usd),
       }).returning({ id: jobs.id });
@@ -117,6 +149,6 @@ export async function createRun(
       if (pj.item !== undefined) idByItem.set(`${pj.nodeId}#${pj.item}`, row.id);
     }
 
-    return { ok: true as const, runId: run.id, jobCount: plan.jobs.length, totalUsd: plan.totalUsd, holdKop: need };
+    return { ok: true as const, runId: run.id, jobCount: plan.jobs.length, totalUsd, holdKop: need };
   });
 }

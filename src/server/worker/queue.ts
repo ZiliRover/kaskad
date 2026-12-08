@@ -61,10 +61,11 @@ export async function claimJob(): Promise<JobRow | null> {
   return job;
 }
 
-export async function heartbeat(jobId: string, externalId?: string) {
+export async function heartbeat(jobId: string, externalId?: string, inputVideoSeconds?: number) {
   await db.execute(sql`
     update jobs set heartbeat_at = now()
       ${externalId ? sql`, external_id = ${externalId}` : sql``}
+      ${inputVideoSeconds !== undefined ? sql`, input = jsonb_set(input, '{submittedInputVideoSeconds}', to_jsonb(${inputVideoSeconds}::float8))` : sql``}
     where id = ${jobId}
   `);
 }
@@ -129,17 +130,18 @@ export async function cancelJob(jobId: string, userId: string): Promise<"cancele
   return db.transaction(async (tx) => {
     const rows = await tx.execute<RawJob>(sql`
       update jobs j set status = 'canceled', finished_at = now(), error = 'Отменено'
-      from (select id, status as prev, external_id, estimate_usd from jobs where id = ${jobId} for update) old
+      from (select id, status as prev, external_id, estimate_usd, input from jobs where id = ${jobId} for update) old
       where j.id = old.id and j.status in ('queued', 'running')
         and (j.user_id = ${userId}
           or exists (select 1 from graphs g where g.id = j.graph_id and g.owner_id = ${userId}::text)
           or exists (select 1 from graph_members m where m.graph_id = j.graph_id and m.user_id = ${userId} and m.role = 'editor'))
-      returning j.id, j.model_id, j.graph_id, old.prev, old.external_id, old.estimate_usd
+      returning j.id, j.model_id, j.graph_id, old.prev, old.external_id, old.estimate_usd, old.input
     `);
     if (!rows.length) return "not-active" as const;
     const r = rows[0];
     // a generation the provider already accepted is billed to us anyway: it costs its estimate
-    const billed = r.prev === "running" && r.external_id && r.estimate_usd !== null ? Number(r.estimate_usd) : null;
+    const provisional = (r.input as JobRow["input"] | undefined)?.estimateUsesMaxDuration;
+    const billed = r.prev === "running" && r.external_id && r.estimate_usd !== null && !provisional ? Number(r.estimate_usd) : null;
     await settleJob(tx, jobId, billed, billed ? await getFx() : null);
     await skipDependents(tx, { id: jobId, modelId: rows[0].model_id as string }, "canceled");
     notify(rows[0].graph_id as string);

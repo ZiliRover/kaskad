@@ -1,6 +1,515 @@
 {
-  "syncedAt": "2026-09-25T16:39:11.824Z",
+  "syncedAt": "2026-12-08T11:53:53.956Z",
   "models": [
+    {
+      "id": "alibaba/happywan-prime",
+      "kind": "video",
+      "name": "Alibaba: HappyWan Prime",
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16",
+        "21:9"
+      ],
+      "durations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_480p": "0.068",
+          "duration_seconds_720p": "0.14",
+          "duration_seconds_1080p": "0.28",
+          "input_video_seconds_480p": "0.0408",
+          "input_video_seconds_720p": "0.084",
+          "input_video_seconds_1080p": "0.168"
+        }
+      }
+    },
+    {
+      "id": "alibaba/happywan",
+      "kind": "video",
+      "name": "Alibaba: HappyWan",
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16",
+        "21:9"
+      ],
+      "durations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_480p": "0.05",
+          "duration_seconds_720p": "0.1",
+          "duration_seconds_1080p": "0.2",
+          "input_video_seconds_480p": "0.05",
+          "input_video_seconds_720p": "0.1",
+          "input_video_seconds_1080p": "0.2"
+        }
+      }
+    },
+    {
+      "id": "bytedance/seedance-2.5-flash",
+      "kind": "video",
+      "name": "ByteDance: Seedance 2.5 Flash",
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16",
+        "21:9"
+      ],
+      "durations": [
+        -1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "video_tokens": "0.000007",
+          "video_tokens_without_audio": "0.000007",
+          "video_tokens_with_video_input": "0.0000043"
+        }
+      }
+    },
+    {
+      "id": "google/gemini-omni-1.2-flash",
+      "kind": "video",
+      "name": "Google: Gemini Omni 1.2 Flash",
+      "resolutions": [
+        "720p",
+        "1080p",
+        "4K",
+        "360p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_with_audio": "0.104256",
+          "duration_seconds_with_audio_4k": "0.208512",
+          "duration_seconds_with_audio_360p": "0.023172",
+          "duration_seconds_with_audio_720p": "0.069504"
+        }
+      }
+    },
+    {
+      "id": "google/gemini-omni-1.1-flash",
+      "kind": "video",
+      "name": "Google: Gemini Omni 1.1 Flash",
+      "resolutions": [
+        "720p",
+        "1080p",
+        "4K",
+        "360p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_with_audio": "0.104256",
+          "duration_seconds_with_audio_4k": "0.208512",
+          "duration_seconds_with_audio_360p": "0.023172",
+          "duration_seconds_with_audio_720p": "0.069504"
+        }
+      }
+    },
+    {
+      "id": "tbc/mischief-1",
+      "kind": "video",
+      "name": "TBC: mischief 1",
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "aspectRatios": [
+        "16:9"
+      ],
+      "durations": [
+        3,
+        5
+      ],
+      "frameImages": [
+        "first_frame"
+      ],
+      "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text",
+        "image"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "cents_per_video_output_second_480p": "0.5",
+          "cents_per_video_output_second_720p": "1"
+        }
+      }
+    },
+    {
+      "id": "x-ai/grok-imagine-video-1.5-lite",
+      "kind": "video",
+      "name": "SpaceXSI: Grok Imagine Video 1.5 Lite",
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9",
+        "5:2"
+      ],
+      "durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameImages": [
+        "first_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [],
+      "seed": false,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "cents_per_image_input": "1",
+          "cents_per_video_output_second_480p": "2",
+          "cents_per_video_output_second_720p": "3",
+          "cents_per_video_output_second_1080p": "14"
+        }
+      }
+    },
+    {
+      "id": "heygen/heygen-video-1",
+      "kind": "video",
+      "name": "HeyGen: HeyGen Video",
+      "resolutions": [
+        "480p",
+        "768p",
+        "1080p",
+        "2K"
+      ],
+      "aspectRatios": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+      ],
+      "durations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "frameImages": [
+        "first_frame"
+      ],
+      "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_2k": "0.075",
+          "duration_seconds_480p": "0.02",
+          "duration_seconds_768p": "0.035",
+          "duration_seconds_1080p": "0.075",
+          "reference_input_images": "0.04",
+          "long_duration_seconds_2k": "0.075",
+          "long_duration_seconds_480p": "0.02",
+          "long_duration_seconds_768p": "0.035",
+          "long_duration_seconds_1080p": "0.075",
+          "reference_duration_seconds_2k": "0.095",
+          "reference_duration_seconds_480p": "0.025",
+          "reference_duration_seconds_768p": "0.05",
+          "reference_duration_seconds_1080p": "0.08",
+          "long_reference_duration_seconds_2k": "0.095",
+          "long_reference_duration_seconds_480p": "0.025",
+          "long_reference_duration_seconds_768p": "0.05",
+          "long_reference_duration_seconds_1080p": "0.08"
+        }
+      }
+    },
     {
       "id": "black-forest-labs/flux-video-edit",
       "kind": "video",
@@ -10,6 +519,11 @@
       "durations": [],
       "frameImages": [],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text",
+        "video"
+      ],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -54,6 +568,10 @@
         "last_frame"
       ],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -80,7 +598,8 @@
         "4:3",
         "1:1",
         "3:4",
-        "9:16"
+        "9:16",
+        "21:9"
       ],
       "durations": [
         2,
@@ -114,9 +633,14 @@
         30
       ],
       "frameImages": [
-        "first_frame"
+        "first_frame",
+        "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -143,7 +667,8 @@
         "4:3",
         "1:1",
         "3:4",
-        "9:16"
+        "9:16",
+        "21:9"
       ],
       "durations": [
         2,
@@ -177,9 +702,14 @@
         30
       ],
       "frameImages": [
-        "first_frame"
+        "first_frame",
+        "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -201,6 +731,10 @@
       "durations": [],
       "frameImages": [],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "video"
+      ],
       "seed": false,
       "upscaleFactor": {
         "min": 1.5,
@@ -213,8 +747,8 @@
       "pricing": {
         "type": "video",
         "skus": {
-          "cents_per_megapixel_second_precise": "7.5",
-          "cents_per_megapixel_second_creative": "10.5"
+          "cents_per_megapixel_second_precise": "3.5",
+          "cents_per_megapixel_second_creative": "5"
         }
       }
     },
@@ -254,6 +788,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -272,7 +810,8 @@
       "name": "ByteDance: Seedance 2.5",
       "resolutions": [
         "480p",
-        "720p"
+        "720p",
+        "1080p"
       ],
       "aspectRatios": [
         "16:9",
@@ -283,6 +822,7 @@
         "21:9"
       ],
       "durations": [
+        -1,
         4,
         5,
         6,
@@ -316,6 +856,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -323,18 +867,22 @@
         "type": "video",
         "skus": {
           "video_tokens": "0.0000107",
+          "video_tokens_1080p": "0.0000117",
           "video_tokens_without_audio": "0.0000107",
-          "video_tokens_with_video_input": "0.0000064"
+          "video_tokens_with_video_input": "0.0000064",
+          "video_tokens_1080p_with_video_input": "0.000007"
         }
       }
     },
     {
       "id": "black-forest-labs/flux-3-video",
       "kind": "video",
-      "name": "Black Forest Labs: FLUX.3 Video",
+      "name": "Black Forest Labs: FLUX 3 Video",
       "resolutions": [
         "720p",
-        "1080p"
+        "1080p",
+        "2K",
+        "4K"
       ],
       "aspectRatios": [
         "21:9",
@@ -342,7 +890,9 @@
         "4:3",
         "1:1",
         "3:4",
-        "9:16"
+        "9:16",
+        "2:1",
+        "9:21"
       ],
       "durations": [
         5,
@@ -367,6 +917,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -374,8 +928,12 @@
         "type": "video",
         "skus": {
           "cents_per_second_output": "17",
+          "cents_per_second_output_2k": "28",
+          "cents_per_second_output_4k": "41",
           "cents_per_second_output_720p": "17",
           "cents_per_second_output_1080p": "29",
+          "cents_per_second_video_continuation_2k": "31",
+          "cents_per_second_video_continuation_4k": "45",
           "cents_per_second_video_continuation_720p": "41",
           "cents_per_second_video_continuation_1080p": "53"
         }
@@ -414,6 +972,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -443,6 +1005,10 @@
       "durations": [],
       "frameImages": [],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "video"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -480,6 +1046,8 @@
         "first_frame"
       ],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -493,7 +1061,7 @@
     {
       "id": "x-ai/grok-imagine-video-1.5",
       "kind": "video",
-      "name": "SpaceXAI: Grok Imagine Video 1.5",
+      "name": "SpaceXSI: Grok Imagine Video 1.5",
       "resolutions": [
         "480p",
         "720p",
@@ -506,7 +1074,9 @@
         "4:3",
         "3:4",
         "3:2",
-        "2:3"
+        "2:3",
+        "21:9",
+        "5:2"
       ],
       "durations": [
         1,
@@ -526,9 +1096,12 @@
         15
       ],
       "frameImages": [
-        "first_frame"
+        "first_frame",
+        "last_frame"
       ],
-      "audio": false,
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -578,6 +1151,10 @@
         "first_frame"
       ],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -625,6 +1202,10 @@
         "first_frame"
       ],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -639,7 +1220,7 @@
     {
       "id": "x-ai/grok-imagine-video",
       "kind": "video",
-      "name": "SpaceXAI: Grok Imagine Video",
+      "name": "SpaceXSI: Grok Imagine Video",
       "resolutions": [
         "480p",
         "720p"
@@ -651,7 +1232,9 @@
         "4:3",
         "3:4",
         "3:2",
-        "2:3"
+        "2:3",
+        "21:9",
+        "5:2"
       ],
       "durations": [
         1,
@@ -673,7 +1256,9 @@
       "frameImages": [
         "first_frame"
       ],
-      "audio": false,
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -683,102 +1268,6 @@
           "cents_per_image_input": "0.2",
           "cents_per_video_output_second_480p": "5",
           "cents_per_video_output_second_720p": "7"
-        }
-      }
-    },
-    {
-      "id": "kwaivgi/kling-v3.0-pro",
-      "kind": "video",
-      "name": "Kling: Video v3.0 Pro",
-      "resolutions": [
-        "720p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16",
-        "1:1"
-      ],
-      "durations": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": false,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "duration_seconds": "0.112",
-          "duration_seconds_with_audio": "0.168",
-          "text_to_video_duration_seconds_480p": "0.112",
-          "text_to_video_duration_seconds_720p": "0.112",
-          "image_to_video_duration_seconds_720p": "0.112",
-          "text_to_video_duration_seconds_1080p": "0.112",
-          "image_to_video_duration_seconds_1080p": "0.112"
-        }
-      }
-    },
-    {
-      "id": "kwaivgi/kling-v3.0-std",
-      "kind": "video",
-      "name": "Kling: Video v3.0 Standard",
-      "resolutions": [
-        "720p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16",
-        "1:1"
-      ],
-      "durations": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": false,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "duration_seconds": "0.084",
-          "duration_seconds_with_audio": "0.126",
-          "text_to_video_duration_seconds_480p": "0.084",
-          "text_to_video_duration_seconds_720p": "0.084",
-          "image_to_video_duration_seconds_720p": "0.084",
-          "text_to_video_duration_seconds_1080p": "0.084",
-          "image_to_video_duration_seconds_1080p": "0.084"
         }
       }
     },
@@ -805,6 +1294,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -842,6 +1335,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -852,37 +1349,6 @@
           "duration_seconds_without_audio": "0.05",
           "duration_seconds_with_audio_720p": "0.05",
           "duration_seconds_without_audio_720p": "0.03"
-        }
-      }
-    },
-    {
-      "id": "kwaivgi/kling-video-o1",
-      "kind": "video",
-      "name": "Kling: Video O1",
-      "resolutions": [
-        "720p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16",
-        "1:1"
-      ],
-      "durations": [
-        5,
-        10
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": false,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "duration_seconds": "0.1120"
         }
       }
     },
@@ -904,6 +1370,10 @@
         "first_frame"
       ],
       "audio": false,
+      "audioDefault": false,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": false,
       "upscaleFactor": null,
       "creativity": null,
@@ -911,6 +1381,58 @@
         "type": "video",
         "skus": {
           "duration_seconds": "0.0817"
+        }
+      }
+    },
+    {
+      "id": "bytedance/seedance-2.0-fast",
+      "kind": "video",
+      "name": "ByteDance: Seedance 2.0 Fast",
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "aspectRatios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "4:3",
+        "16:9",
+        "21:9",
+        "9:21"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "video_tokens": "0.0000056",
+          "video_tokens_without_audio": "0.0000056",
+          "video_tokens_with_video_input": "0.0000033"
         }
       }
     },
@@ -952,6 +1474,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -965,207 +1491,6 @@
           "video_tokens_with_video_input": "0.0000043",
           "video_tokens_4k_with_video_input": "0.0000024",
           "video_tokens_1080p_with_video_input": "0.0000047"
-        }
-      }
-    },
-    {
-      "id": "bytedance/seedance-2.0-fast",
-      "kind": "video",
-      "name": "ByteDance: Seedance 2.0 Fast",
-      "resolutions": [
-        "480p",
-        "720p"
-      ],
-      "aspectRatios": [
-        "1:1",
-        "3:4",
-        "9:16",
-        "4:3",
-        "16:9",
-        "21:9",
-        "9:21"
-      ],
-      "durations": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": true,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "video_tokens": "0.0000042",
-          "video_tokens_without_audio": "0.0000042",
-          "video_tokens_with_video_input": "0.000002475"
-        }
-      }
-    },
-    {
-      "id": "alibaba/wan-2.7",
-      "kind": "video",
-      "name": "Alibaba: Wan 2.7",
-      "resolutions": [
-        "720p",
-        "1080p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16",
-        "1:1",
-        "4:3",
-        "3:4"
-      ],
-      "durations": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": true,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "duration_seconds": "0.1"
-        }
-      }
-    },
-    {
-      "id": "alibaba/wan-2.6",
-      "kind": "video",
-      "name": "Alibaba: Wan 2.6",
-      "resolutions": [
-        "720p",
-        "1080p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16"
-      ],
-      "durations": [
-        5,
-        10
-      ],
-      "frameImages": [
-        "first_frame"
-      ],
-      "audio": true,
-      "seed": true,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "text_to_video_duration_seconds_480p": "0.04",
-          "text_to_video_duration_seconds_720p": "0.08",
-          "image_to_video_duration_seconds_720p": "0.10",
-          "text_to_video_duration_seconds_1080p": "0.12",
-          "image_to_video_duration_seconds_1080p": "0.15"
-        }
-      }
-    },
-    {
-      "id": "bytedance/seedance-1-5-pro",
-      "kind": "video",
-      "name": "ByteDance: Seedance 1.5 Pro",
-      "resolutions": [
-        "480p",
-        "720p",
-        "1080p"
-      ],
-      "aspectRatios": [
-        "1:1",
-        "3:4",
-        "9:16",
-        "9:21",
-        "4:3",
-        "16:9",
-        "21:9"
-      ],
-      "durations": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "frameImages": [
-        "first_frame",
-        "last_frame"
-      ],
-      "audio": true,
-      "seed": true,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "video_tokens": "0.0000024",
-          "video_tokens_without_audio": "0.0000012"
-        }
-      }
-    },
-    {
-      "id": "openai/sora-2-pro",
-      "kind": "video",
-      "name": "OpenAI: Sora 2 Pro",
-      "resolutions": [
-        "720p",
-        "1080p"
-      ],
-      "aspectRatios": [
-        "16:9",
-        "9:16"
-      ],
-      "durations": [
-        4,
-        8,
-        12,
-        16,
-        20
-      ],
-      "frameImages": [],
-      "audio": true,
-      "seed": false,
-      "upscaleFactor": null,
-      "creativity": null,
-      "pricing": {
-        "type": "video",
-        "skus": {
-          "duration_seconds_720p": "0.30",
-          "duration_seconds_1024p": "0.50",
-          "duration_seconds_1080p": "0.50"
         }
       }
     },
@@ -1192,6 +1517,10 @@
         "last_frame"
       ],
       "audio": true,
+      "audioDefault": true,
+      "requiredInputs": [
+        "text"
+      ],
       "seed": true,
       "upscaleFactor": null,
       "creativity": null,
@@ -1206,15 +1535,96 @@
       }
     },
     {
-      "id": "inclusionai/ming-image-0.1-design-layer",
+      "id": "recraft/recraft-v2",
       "kind": "image",
-      "name": "inclusionAI: Ming Image 0.1 Design Layer",
+      "name": "Recraft: Recraft V2",
       "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
+        }
+      },
+      "inputModalities": [
+        "text"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.022
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-forest-labs/flux-3-1-image",
+      "kind": "image",
+      "name": "Black Forest Labs: FLUX 3.1 Image",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "21:9",
+            "2:1",
+            "16:9",
+            "3:2",
+            "7:5",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "5:7",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "auto"
+          ]
+        },
         "output_format": {
           "type": "enum",
           "values": [
-            "png",
-            "webp"
+            "jpeg",
+            "png"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "low",
+            "high"
           ]
         },
         "n": {
@@ -1224,8 +1634,10 @@
         },
         "input_references": {
           "type": "range",
-          "min": 1,
-          "max": 1
+          "min": 0,
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
         }
       },
       "inputModalities": [
@@ -1236,22 +1648,84 @@
         "type": "image",
         "lines": [
           {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.0075,
+            "variant": "low_1k"
           },
           {
             "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0
+            "unit": "image",
+            "cost_usd": 0.012,
+            "variant": "low_1.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.02,
+            "variant": "low_2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.033,
+            "variant": "low_2.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.0445,
+            "variant": "low_3.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.055,
+            "variant": "low_4k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.015,
+            "variant": "high_1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.021,
+            "variant": "high_1.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.03,
+            "variant": "high_2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.065,
+            "variant": "high_2.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.1015,
+            "variant": "high_3.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.14,
+            "variant": "high_4k"
           }
         ]
       }
     },
     {
-      "id": "recraft/recraft-v4.1-flash",
+      "id": "microsoft/mai-image-2.7-flash",
       "kind": "image",
-      "name": "Recraft: Recraft V4.1 Flash",
+      "name": "Microsoft AI: MAI-Image-2.7 Flash",
       "supported": {
         "aspect_ratio": {
           "type": "enum",
@@ -1259,6 +1733,134 @@
             "1:1",
             "4:3",
             "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "opaque",
+            "transparent"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 5
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.00000175
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.0000025
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.00001
+          }
+        ]
+      }
+    },
+    {
+      "id": "microsoft/mai-image-2.7",
+      "kind": "image",
+      "name": "Microsoft AI: MAI-Image-2.7",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "opaque",
+            "transparent"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 5
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.000034
+          }
+        ]
+      }
+    },
+    {
+      "id": "recraft/recraft-v4.1-flash-v2",
+      "kind": "image",
+      "name": "Recraft: Recraft V4.1 Flash V2",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -1285,16 +1887,79 @@
       }
     },
     {
-      "id": "inclusionai/ming-image-0.1-design",
+      "id": "tencent/hy-world-2.1-panorama",
       "kind": "image",
-      "name": "inclusionAI: Ming Image 0.1 Design",
+      "name": "Tencent: HY-World 2.1 Panorama",
       "supported": {
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        }
+      },
+      "inputModalities": [
+        "text"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.0000016
+          }
+        ]
+      }
+    },
+    {
+      "id": "bytedance-seed/seedream-5-5",
+      "kind": "image",
+      "name": "ByteDance Seed: Seedream 5.5",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
         "output_format": {
           "type": "enum",
           "values": [
             "png",
-            "jpeg",
-            "webp"
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
           ]
         },
         "n": {
@@ -1305,7 +1970,1125 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 0
+          "max": 10
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.02
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.035,
+            "variant": "high_resolution"
+          },
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0.008
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax/minimax-h3-image-highspeed",
+      "kind": "image",
+      "name": "MiniMax: MiniMax H3 Image Highspeed",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "2:1",
+            "2:3",
+            "3:1",
+            "2.35:1",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:2",
+            "5:4",
+            "5:7",
+            "7:5",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "size": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.0000023
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000003
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.0000076
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax/minimax-h3-image",
+      "kind": "image",
+      "name": "MiniMax: MiniMax H3 Image",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "2:1",
+            "2:3",
+            "3:1",
+            "2.35:1",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:2",
+            "5:4",
+            "5:7",
+            "7:5",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "size": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.0000023
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.0000015
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.0000038
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai/gpt-image-2.6-sunburst",
+      "kind": "image",
+      "name": "OpenAI: GPT Image 2.6 Sunburst",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          },
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.00003
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai/gpt-image-2.6-flare",
+      "kind": "image",
+      "name": "OpenAI: GPT Image 2.6 Flare",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp",
+            "gif"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          },
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.00003
+          }
+        ]
+      }
+    },
+    {
+      "id": "sourceful/riverflow-v2.6-pro",
+      "kind": "image",
+      "name": "Sourceful: Riverflow V2.6 Pro",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "5:4",
+            "4:5",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        "size": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.13
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.15,
+            "variant": "2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.17,
+            "variant": "4k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen/qwen-image-2.1-turbo",
+      "kind": "image",
+      "name": "Qwen: Qwen Image 2.1 Turbo",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:4",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9",
+            "9:21"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.0184,
+            "variant": "1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.0184,
+            "variant": "2k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen/qwen-image-2.1-pro",
+      "kind": "image",
+      "name": "Qwen: Qwen Image 2.1 Pro",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:4",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9",
+            "9:21"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.046,
+            "variant": "1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.046,
+            "variant": "2k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "krea/k3-edit",
+      "kind": "image",
+      "name": "Krea: K3 Edit",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "4:5",
+            "2:3",
+            "9:16"
+          ]
+        },
+        "input_references": {
+          "type": "range",
+          "min": 1,
+          "max": 8
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.03
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.06,
+            "variant": "2k"
+          },
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0.02
+          },
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0.07,
+            "variant": "2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "request",
+            "cost_usd": 0.02,
+            "variant": "high_thinking_surcharge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-forest-labs/flux-3-image-klein",
+      "kind": "image",
+      "name": "Black Forest Labs: FLUX 3 Image Klein",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "768",
+            "1K",
+            "1.5K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "21:9",
+            "2:1",
+            "16:9",
+            "3:2",
+            "7:5",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "5:7",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.008,
+            "variant": "768"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.009,
+            "variant": "1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.011,
+            "variant": "1.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.014,
+            "variant": "2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.036,
+            "variant": "4k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "google/gemini-nano-banana-2.1",
+      "kind": "image",
+      "name": "Google: Nano Banana 2.1",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 14
+        }
+      },
+      "inputModalities": [
+        "image",
+        "text"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.00003
+          }
+        ]
+      }
+    },
+    {
+      "id": "tencent/hy-image-v3.5-preview",
+      "kind": "image",
+      "name": "Tencent: Hy Image 3.5 Preview",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:4",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 20
+        },
+        "size": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.0000016
+          }
+        ]
+      }
+    },
+    {
+      "id": "bytedance-seed/seedream-5-0-flash",
+      "kind": "image",
+      "name": "ByteDance Seed: Seedream 5.0 Flash",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "1.5K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 14
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.018
+          },
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-forest-labs/flux-3-image",
+      "kind": "image",
+      "name": "Black Forest Labs: FLUX 3 Image",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "768",
+            "1K",
+            "1.5K",
+            "2K",
+            "4K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "21:9",
+            "2:1",
+            "16:9",
+            "3:2",
+            "7:5",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "5:7",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10,
+          "min_edge": 256,
+          "max_pixels": 16777216
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.041,
+            "variant": "768"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.048,
+            "variant": "1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.07,
+            "variant": "1.5k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.1,
+            "variant": "2k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.607,
+            "variant": "4k"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recraft/recraft-v4.1-flash",
+      "kind": "image",
+      "name": "Recraft: Recraft V4.1 Flash",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 6
         }
       },
       "inputModalities": [
@@ -1315,14 +3098,9 @@
         "type": "image",
         "lines": [
           {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0
-          },
-          {
             "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0
+            "unit": "image",
+            "cost_usd": 0.007
           }
         ]
       }
@@ -1343,7 +3121,21 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
           ]
         },
         "quality": {
@@ -1422,7 +3214,21 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
           ]
         },
         "quality": {
@@ -1597,14 +3403,71 @@
       "id": "meta/muse-image",
       "kind": "image",
       "name": "Meta: Muse Image",
-      "supported": {},
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "1:3",
+            "1:4",
+            "1:8",
+            "2:1",
+            "2:3",
+            "3:1",
+            "2.35:1",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:2",
+            "5:4",
+            "5:7",
+            "7:5",
+            "8:1",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 10
+        }
+      },
       "inputModalities": [
         "text",
         "image"
       ],
       "pricing": {
         "type": "image",
-        "lines": []
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.01
+          }
+        ]
       }
     },
     {
@@ -1637,7 +3500,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -1696,7 +3560,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -1755,7 +3620,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -1808,7 +3674,8 @@
         "input_references": {
           "type": "range",
           "min": 1,
-          "max": 10
+          "max": 10,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -1866,6 +3733,13 @@
             "auto"
           ]
         },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
         "n": {
           "type": "range",
           "min": 1,
@@ -1909,6 +3783,7 @@
           "type": "enum",
           "values": [
             "1K",
+            "1.5K",
             "2K"
           ]
         },
@@ -1933,6 +3808,21 @@
             "9:21",
             "21:9",
             "auto"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
           ]
         },
         "n": {
@@ -2003,25 +3893,28 @@
             "20:9",
             "1:2",
             "2:1",
-            "auto"
+            "auto",
+            "21:9",
+            "5:2"
           ]
         },
         "quality": {
           "type": "enum",
           "values": [
             "low",
-            "medium"
+            "medium",
+            "auto"
           ]
         },
         "n": {
           "type": "range",
           "min": 1,
-          "max": 1
+          "max": 10
         },
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 3
+          "max": 5
         }
       },
       "inputModalities": [
@@ -2101,7 +3994,7 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 4
+          "max": 3
         },
         "seed": {
           "type": "boolean"
@@ -2172,7 +4065,7 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 4
+          "max": 3
         },
         "seed": {
           "type": "boolean"
@@ -2206,60 +4099,6 @@
       }
     },
     {
-      "id": "microsoft/mai-image-2.5-pro",
-      "kind": "image",
-      "name": "Microsoft AI: MAI-Image-2.5 Pro",
-      "supported": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "4:3",
-            "3:4",
-            "16:9",
-            "9:16",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 1
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 1
-        }
-      },
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_text",
-            "unit": "token",
-            "cost_usd": 0.000005
-          },
-          {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0.000008
-          },
-          {
-            "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0.000108
-          }
-        ]
-      }
-    },
-    {
       "id": "krea/krea-2-large",
       "kind": "image",
       "name": "Krea: Krea 2 Large",
@@ -2277,7 +4116,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -2297,7 +4138,25 @@
       ],
       "pricing": {
         "type": "image",
-        "lines": []
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.06
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.065,
+            "variant": "style_references"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.07,
+            "variant": "moodboards"
+          }
+        ]
       }
     },
     {
@@ -2318,7 +4177,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -2338,7 +4199,25 @@
       ],
       "pricing": {
         "type": "image",
-        "lines": []
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.03
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.035,
+            "variant": "style_references"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.04,
+            "variant": "moodboards"
+          }
+        ]
       }
     },
     {
@@ -2359,7 +4238,9 @@
             "4:3",
             "3:2",
             "16:9",
+            "2.35:1",
             "4:5",
+            "3:4",
             "2:3",
             "9:16"
           ]
@@ -2379,7 +4260,25 @@
       ],
       "pricing": {
         "type": "image",
-        "lines": []
+        "lines": [
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.015
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.0175,
+            "variant": "style_references"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.02,
+            "variant": "moodboards"
+          }
+        ]
       }
     },
     {
@@ -2454,7 +4353,21 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4",
+            "2:1",
+            "1:2",
+            "3:1",
+            "1:3"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
           ]
         },
         "quality": {
@@ -2510,150 +4423,6 @@
             "billable": "output_image",
             "unit": "token",
             "cost_usd": 0.00003
-          }
-        ]
-      }
-    },
-    {
-      "id": "openai/gpt-image-1-mini",
-      "kind": "image",
-      "name": "OpenAI: GPT Image 1 Mini",
-      "supported": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0.0000025
-          },
-          {
-            "billable": "input_text",
-            "unit": "token",
-            "cost_usd": 0.000002
-          },
-          {
-            "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0.000008
-          }
-        ]
-      }
-    },
-    {
-      "id": "openai/gpt-image-1",
-      "kind": "image",
-      "name": "OpenAI: GPT Image 1",
-      "supported": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0.00001
-          },
-          {
-            "billable": "input_text",
-            "unit": "token",
-            "cost_usd": 0.000005
-          },
-          {
-            "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0.00004
           }
         ]
       }
@@ -2930,129 +4699,6 @@
       }
     },
     {
-      "id": "microsoft/mai-image-2.5",
-      "kind": "image",
-      "name": "Microsoft AI: MAI-Image-2.5",
-      "supported": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "4:3",
-            "3:4",
-            "16:9",
-            "9:16",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 1
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 1
-        }
-      },
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_text",
-            "unit": "token",
-            "cost_usd": 0.000005
-          },
-          {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0.000008
-          },
-          {
-            "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0.000047
-          }
-        ]
-      }
-    },
-    {
-      "id": "x-ai/grok-imagine-image-quality",
-      "kind": "image",
-      "name": "SpaceXAI: Grok Imagine Image Quality",
-      "supported": {
-        "resolution": {
-          "type": "enum",
-          "values": [
-            "1K",
-            "2K"
-          ]
-        },
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:4",
-            "4:3",
-            "9:16",
-            "16:9",
-            "2:3",
-            "3:2",
-            "9:19.5",
-            "19.5:9",
-            "9:20",
-            "20:9",
-            "1:2",
-            "2:1",
-            "auto"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 1
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 3
-        }
-      },
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_image",
-            "unit": "image",
-            "cost_usd": 0.01
-          },
-          {
-            "billable": "output_image",
-            "unit": "image",
-            "cost_usd": 0.05,
-            "variant": "1k"
-          },
-          {
-            "billable": "output_image",
-            "unit": "image",
-            "cost_usd": 0.07,
-            "variant": "2k"
-          }
-        ]
-      }
-    },
-    {
       "id": "recraft/recraft-v4.1-pro-vector",
       "kind": "image",
       "name": "Recraft: Recraft V4.1 Pro Vector",
@@ -3061,8 +4707,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3082,7 +4734,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3109,8 +4762,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3130,7 +4789,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3157,8 +4817,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3172,7 +4838,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3199,8 +4866,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3214,7 +4887,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3241,8 +4915,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3256,7 +4936,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3283,8 +4964,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3298,7 +4985,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3325,8 +5013,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3346,7 +5040,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3373,8 +5068,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3394,7 +5095,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3421,8 +5123,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3436,7 +5144,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3463,8 +5172,14 @@
           "type": "enum",
           "values": [
             "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
             "4:3",
             "3:4",
+            "5:4",
+            "4:5",
             "16:9",
             "9:16",
             "auto"
@@ -3478,7 +5193,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3509,6 +5225,12 @@
             "3:4",
             "16:9",
             "9:16",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "5:4",
+            "4:5",
             "auto"
           ]
         },
@@ -3520,7 +5242,8 @@
         "input_references": {
           "type": "range",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "min_edge": 256
         }
       },
       "inputModalities": [
@@ -3554,7 +5277,17 @@
             "16:9",
             "9:16",
             "21:9",
-            "auto"
+            "auto",
+            "4:5",
+            "5:4"
+          ]
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
           ]
         },
         "quality": {
@@ -4005,6 +5738,7 @@
             "1:1",
             "4:3",
             "3:4",
+            "4:5",
             "3:2",
             "2:3",
             "16:9",
@@ -4045,74 +5779,6 @@
             "billable": "output_image",
             "unit": "megapixel",
             "cost_usd": 0.03
-          }
-        ]
-      }
-    },
-    {
-      "id": "openai/gpt-5-image-mini",
-      "kind": "image",
-      "name": "OpenAI: GPT-5 Image Mini",
-      "supported": {
-        "aspect_ratio": {
-          "type": "enum",
-          "values": [
-            "1:1",
-            "3:2",
-            "2:3",
-            "auto"
-          ]
-        },
-        "quality": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "background": {
-          "type": "enum",
-          "values": [
-            "auto",
-            "transparent",
-            "opaque"
-          ]
-        },
-        "n": {
-          "type": "range",
-          "min": 1,
-          "max": 10
-        },
-        "input_references": {
-          "type": "range",
-          "min": 0,
-          "max": 16
-        },
-        "output_compression": {
-          "type": "range",
-          "min": 0,
-          "max": 100
-        }
-      },
-      "inputModalities": [
-        "file",
-        "image",
-        "text"
-      ],
-      "pricing": {
-        "type": "image",
-        "lines": [
-          {
-            "billable": "input_image",
-            "unit": "token",
-            "cost_usd": 0.0000025
-          },
-          {
-            "billable": "output_image",
-            "unit": "token",
-            "cost_usd": 0.000008
           }
         ]
       }
@@ -4226,12 +5892,12 @@
           {
             "billable": "input_image",
             "unit": "token",
-            "cost_usd": 5.4e-7
+            "cost_usd": 3e-7
           },
           {
             "billable": "output_image",
             "unit": "token",
-            "cost_usd": 0.000054
+            "cost_usd": 0.00003
           }
         ]
       }
@@ -4249,9 +5915,9 @@
       ],
       "pricing": {
         "type": "text",
-        "prompt": 7.5e-7,
-        "completion": 0.00000375,
-        "image": 7.5e-7
+        "prompt": 8.25e-7,
+        "completion": 0.000004125,
+        "image": 8.25e-7
       }
     },
     {
@@ -4279,9 +5945,779 @@
       ],
       "pricing": {
         "type": "text",
-        "prompt": 7.5e-8,
-        "completion": 3e-7
+        "prompt": 5.03e-8,
+        "completion": 4.8e-7
       }
+    },
+    {
+      "id": "kwaivgi/kling-v3.0-pro",
+      "kind": "video",
+      "name": "Kling: Video v3.0 Pro",
+      "resolutions": [
+        "720p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "seed": false,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds": "0.112",
+          "duration_seconds_with_audio": "0.168",
+          "text_to_video_duration_seconds_480p": "0.112",
+          "text_to_video_duration_seconds_720p": "0.112",
+          "image_to_video_duration_seconds_720p": "0.112",
+          "text_to_video_duration_seconds_1080p": "0.112",
+          "image_to_video_duration_seconds_1080p": "0.112"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "kwaivgi/kling-v3.0-std",
+      "kind": "video",
+      "name": "Kling: Video v3.0 Standard",
+      "resolutions": [
+        "720p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "seed": false,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds": "0.084",
+          "duration_seconds_with_audio": "0.126",
+          "text_to_video_duration_seconds_480p": "0.084",
+          "text_to_video_duration_seconds_720p": "0.084",
+          "image_to_video_duration_seconds_720p": "0.084",
+          "text_to_video_duration_seconds_1080p": "0.084",
+          "image_to_video_duration_seconds_1080p": "0.084"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "kwaivgi/kling-video-o1",
+      "kind": "video",
+      "name": "Kling: Video O1",
+      "resolutions": [
+        "720p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "durations": [
+        5,
+        10
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "seed": false,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds": "0.1120"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "alibaba/wan-2.7",
+      "kind": "video",
+      "name": "Alibaba: Wan 2.7",
+      "resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "durations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds": "0.1"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "alibaba/wan-2.6",
+      "kind": "video",
+      "name": "Alibaba: Wan 2.6",
+      "resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "durations": [
+        5,
+        10
+      ],
+      "frameImages": [
+        "first_frame"
+      ],
+      "audio": true,
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "text_to_video_duration_seconds_480p": "0.04",
+          "text_to_video_duration_seconds_720p": "0.08",
+          "image_to_video_duration_seconds_720p": "0.10",
+          "text_to_video_duration_seconds_1080p": "0.12",
+          "image_to_video_duration_seconds_1080p": "0.15"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "bytedance/seedance-1-5-pro",
+      "kind": "video",
+      "name": "ByteDance: Seedance 1.5 Pro",
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "9:21",
+        "4:3",
+        "16:9",
+        "21:9"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "frameImages": [
+        "first_frame",
+        "last_frame"
+      ],
+      "audio": true,
+      "seed": true,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "video_tokens": "0.0000024",
+          "video_tokens_without_audio": "0.0000012"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "openai/sora-2-pro",
+      "kind": "video",
+      "name": "OpenAI: Sora 2 Pro",
+      "resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "aspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "durations": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "frameImages": [],
+      "audio": true,
+      "seed": false,
+      "upscaleFactor": null,
+      "creativity": null,
+      "pricing": {
+        "type": "video",
+        "skus": {
+          "duration_seconds_720p": "0.30",
+          "duration_seconds_1024p": "0.50",
+          "duration_seconds_1080p": "0.50"
+        }
+      },
+      "retired": true
+    },
+    {
+      "id": "inclusionai/ming-image-0.1-design-layer",
+      "kind": "image",
+      "name": "inclusionAI: Ming Image 0.1 Design Layer",
+      "supported": {
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "inclusionai/ming-image-0.1-design",
+      "kind": "image",
+      "name": "inclusionAI: Ming Image 0.1 Design",
+      "supported": {
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 0
+        }
+      },
+      "inputModalities": [
+        "text"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "microsoft/mai-image-2.5-pro",
+      "kind": "image",
+      "name": "Microsoft AI: MAI-Image-2.5 Pro",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.000108
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "openai/gpt-image-1-mini",
+      "kind": "image",
+      "name": "OpenAI: GPT Image 1 Mini",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.0000025
+          },
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000002
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "openai/gpt-image-1",
+      "kind": "image",
+      "name": "OpenAI: GPT Image 1",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.00001
+          },
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.00004
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "microsoft/mai-image-2.5",
+      "kind": "image",
+      "name": "Microsoft AI: MAI-Image-2.5",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_text",
+            "unit": "token",
+            "cost_usd": 0.000005
+          },
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.000047
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "x-ai/grok-imagine-image-quality",
+      "kind": "image",
+      "name": "SpaceXAI: Grok Imagine Image Quality",
+      "supported": {
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        },
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "2:3",
+            "3:2",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "1:2",
+            "2:1",
+            "auto"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 1
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 3
+        }
+      },
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "image",
+            "cost_usd": 0.01
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.05,
+            "variant": "1k"
+          },
+          {
+            "billable": "output_image",
+            "unit": "image",
+            "cost_usd": 0.07,
+            "variant": "2k"
+          }
+        ]
+      },
+      "retired": true
+    },
+    {
+      "id": "openai/gpt-5-image-mini",
+      "kind": "image",
+      "name": "OpenAI: GPT-5 Image Mini",
+      "supported": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "n": {
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        "input_references": {
+          "type": "range",
+          "min": 0,
+          "max": 16
+        },
+        "output_compression": {
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "inputModalities": [
+        "file",
+        "image",
+        "text"
+      ],
+      "pricing": {
+        "type": "image",
+        "lines": [
+          {
+            "billable": "input_image",
+            "unit": "token",
+            "cost_usd": 0.0000025
+          },
+          {
+            "billable": "output_image",
+            "unit": "token",
+            "cost_usd": 0.000008
+          }
+        ]
+      },
+      "retired": true
     }
   ]
 }

@@ -12,6 +12,10 @@ export interface JobInput {
   params: Record<string, ParamValue>;
   /** run in draft mode: cheapest settings (see lib/models/draft) */
   draft?: true;
+  /** Duration is only a provisional upper bound until the provider returns. */
+  estimateUsesMaxDuration?: true;
+  /** Reference length measured by the worker before submitting the accepted video job. */
+  submittedInputVideoSeconds?: number;
   /** montage node: the timeline as it was when the run started */
   timeline?: { order: string[]; trims: Record<string, { start: number; end: number | null }>; off: string[] };
 }

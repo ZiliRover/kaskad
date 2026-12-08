@@ -1,6 +1,7 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import type { InputRef } from "@/lib/jobs";
 import { getModel, MUSIC_MODELS, TOOL_PREFIX } from "@/lib/models/registry";
+import { estimate, inputVideoLimit } from "@/lib/models/pricing";
 import { writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -10,7 +11,7 @@ import { getProvider, providerMode, ProviderError } from "../providers";
 import { DEFAULT_CRITERIA, judge } from "../judge";
 import { asDataUrl, mimeForKey, newKey, putFile, readStored, signedFileUrl, storagePath } from "../storage";
 import {
-  addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractFrame, extractSpeech, reframe, speedVideo, trimVideo, wordsFromText,
+  addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, wordsFromText,
   type CaptionStyle, type SubtitleStyle, type Word,
 } from "../tools";
 import { completeJob, failJob, heartbeat, isCanceled } from "./queue";
@@ -121,6 +122,7 @@ async function resolveMedia(job: JobRow, refs: InputRef[] = []): Promise<string[
 /** Video and audio must be public https links the provider downloads itself. */
 async function resolveLinks(job: JobRow, refs: InputRef[] = []): Promise<string[]> {
   const keys = await resolveKeys(job, refs);
+  if (providerMode() === "mock") return [];
   return keys.map((k) => {
     const url = signedFileUrl(k);
     // fail before submitting: nothing is billed
@@ -148,7 +150,10 @@ async function runTool(job: JobRow) {
   if (job.modelId === "kaskad/last-frame") {
     const [video] = await resolvePaths(job, ports.video);
     if (!video) throw new InputError("Подключи видео");
-    const png = await extractFrame(video, params.which === "first" ? "first" : "last");
+    const offset = String(params.frame_time ?? "1").trim().replace(",", ".");
+    const which = params.which === "time" ? (offset ? Number(offset) : NaN)
+      : params.which === "first" || params.which === "middle" ? params.which : "last";
+    const png = await extractFrame(video, which);
     await completeJob(job, [{ fileKey: await store(job, png, "image/png"), mime: "image/png" }], 0);
     return;
   }
@@ -166,6 +171,11 @@ async function runTool(job: JobRow) {
     completeJob(job, [{ fileKey: await store(job, bytes, mime), mime }], 0);
   const p = (k: string) => String(params[k] ?? "");
   switch (job.modelId) {
+    case "kaskad/extract-audio": {
+      const audio = await extractAudio(await one("video", "видео"));
+      if (!audio) throw new InputError("В ролике нет звуковой дорожки");
+      return out(audio, "audio/mpeg");
+    }
     case "kaskad/trim":
       return out(await trimVideo(await one("video", "видео"), Number(p("start")) || 0, p("length") === "all" ? null : Number(p("length")) || null), "video/mp4");
     case "kaskad/speed":
@@ -279,8 +289,17 @@ async function run(job: JobRow) {
   if (job.modelId.startsWith(TOOL_PREFIX)) return runTool(job);
   const provider = getProvider();
   const { ports, params } = job.input;
+  const spec = getModel(job.modelId);
   const prompt = await resolveText(job, ports.prompt);
-  if (!prompt && !getModel(job.modelId)?.promptOptional) throw new InputError("Промт пустой");
+  if (!prompt && !spec?.promptOptional) throw new InputError("Промт пустой");
+  const inputCounts = Object.fromEntries(Object.entries(ports).map(([key, refs]) => [key, refs.length]));
+  const measure = async (refs: InputRef[] | undefined, limit: number) => {
+    if (!refs?.length) return undefined;
+    const files = await resolvePaths(job, refs);
+    const seconds = (await Promise.all(files.map(mediaDuration))).reduce((sum, n) => sum + n, 0);
+    if (seconds > limit + 0.05) throw new InputError(`Общая длина входных видео превышает ${limit} с`);
+    return seconds;
+  };
 
   if (job.kind === "image") {
     const r = await provider.image({ model: job.modelId, prompt, params, references: await resolveMedia(job, ports.references) });
@@ -299,11 +318,24 @@ async function run(job: JobRow) {
       return;
     }
     const [sample] = await resolveMedia(job, ports.voice_sample);
+    const timed = spec?.pricing.type === "audio-seconds" ? spec.pricing : null;
+    const inputVideoSeconds = timed ? await measure(ports.audio_video, timed.maxSeconds) : undefined;
+    const [video] = timed ? await resolveLinks(job, ports.audio_video) : [];
     const r = await provider.speech({
       model: job.modelId, text: prompt, voice: params.voice ? String(params.voice) : null, sample: sample ?? null,
+      video,
     });
     const key = await store(job, r.audio.bytes, r.audio.mime);
-    await completeJob(job, [{ fileKey: key, mime: r.audio.mime }], billable(job, r.costUsd));
+    const outputSeconds = timed && (r.costUsd === null || provider.mode === "mock")
+      ? await mediaDuration(storagePath(key)).catch(() => undefined) : undefined;
+    const cost = spec && timed
+      ? (provider.mode === "live" ? r.costUsd : null) ?? (
+        outputSeconds !== undefined || inputVideoSeconds !== undefined
+          ? estimate(spec, { params, inputCounts, outputSeconds: inputVideoSeconds ?? outputSeconds, inputVideoSeconds }).usd
+          : null
+      )
+      : billable(job, r.costUsd);
+    await completeJob(job, [{ fileKey: key, mime: r.audio.mime }], cost);
     return;
   }
 
@@ -316,26 +348,34 @@ async function run(job: JobRow) {
   }
 
   // video: submit once, persist the provider id immediately, then poll
+  const limit = spec ? inputVideoLimit(spec) : undefined;
+  const videoRefs = [...(ports.source ?? []), ...(ports.ref_videos ?? [])];
+  const inputVideoSeconds = job.externalId ? job.input.submittedInputVideoSeconds
+    : limit !== undefined ? await measure(videoRefs, limit) : undefined;
   let externalId = job.externalId;
   if (!externalId) {
     const [first] = await resolveMedia(job, ports.first_frame);
     const [last] = await resolveMedia(job, ports.last_frame);
     const [source] = await resolveLinks(job, ports.source);
+    const refImages = await resolveMedia(job, ports.references);
+    const refVideos = await resolveLinks(job, ports.ref_videos);
+    const refAudio = await resolveLinks(job, ports.ref_audio);
+    if (await isCanceled(job.id)) return;
     ({ externalId } = await provider.submitVideo({
       model: job.modelId, prompt, params,
       firstFrame: first ?? null,
       lastFrame: last ?? null,
       sourceVideo: source ?? null,
-      refImages: await resolveMedia(job, ports.references),
-      refVideos: await resolveLinks(job, ports.ref_videos),
-      refAudio: await resolveLinks(job, ports.ref_audio),
+      refImages, refVideos, refAudio,
     }));
-    await heartbeat(job.id, externalId);
+    await heartbeat(job.id, externalId, inputVideoSeconds);
   }
   const deadline = (job.startedAt?.getTime() ?? Date.now()) + VIDEO_DEADLINE_MS;
   while (Date.now() < deadline) {
     await sleep(VIDEO_POLL_MS);
-    if (await isCanceled(job.id)) return; // user stopped waiting
+    const canceled = await isCanceled(job.id);
+    // A provisional reserve must never be treated as the price of a canceled job.
+    if (canceled && !job.input.estimateUsesMaxDuration) return;
     let poll;
     try {
       poll = await provider.pollVideo(externalId);
@@ -345,9 +385,23 @@ async function run(job: JobRow) {
     }
     if (poll.state === "failed") throw new ProviderError(poll.error);
     if (poll.state === "done") {
+      if (canceled && poll.costUsd !== null && provider.mode === "live") {
+        await completeJob(job, [], poll.costUsd);
+        return;
+      }
       const media = await provider.downloadVideo(externalId);
       const key = await store(job, media.bytes, media.mime);
-      await completeJob(job, [{ fileKey: key, mime: media.mime }], billable(job, poll.costUsd));
+      const auto = Number(params.duration) === -1;
+      const timedReference = limit !== undefined && videoRefs.length > 0;
+      const needsMeasuredPrice = auto || timedReference;
+      let cost = billable(job, poll.costUsd);
+      if (spec && needsMeasuredPrice && (provider.mode === "mock" || poll.costUsd === null)) {
+        const actualInput = inputVideoSeconds ?? (timedReference ? await measure(videoRefs, limit).catch(() => undefined) : undefined);
+        const outputSeconds = auto ? await mediaDuration(storagePath(key)).catch(() => undefined) : undefined;
+        cost = (auto && outputSeconds === undefined) || (timedReference && actualInput === undefined)
+          ? null : estimate(spec, { params, inputCounts, inputVideoSeconds: actualInput, outputSeconds }).usd;
+      }
+      await completeJob(job, [{ fileKey: key, mime: media.mime }], cost);
       return;
     }
   }

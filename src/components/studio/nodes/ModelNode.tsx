@@ -125,7 +125,7 @@ export const ModelNode = memo(function ModelNode({ id, data, selected }: NodePro
           Стоп
         </button>
       ) : (
-        <button type="button" className="btn btn-primary btn-sm nodrag" disabled={!spec || blocked} onClick={() => run([id], "missing")}>
+        <button type="button" className="btn btn-primary btn-sm nodrag" disabled={!spec || spec.retired || blocked} onClick={() => run([id], "missing")}>
           Запустить
         </button>
       )}
@@ -136,9 +136,9 @@ export const ModelNode = memo(function ModelNode({ id, data, selected }: NodePro
         <span className="node-price" title="Выполняется на нашем сервере">бесплатно</span>
       ) : showFinal ? (
         <span className="node-price is-final" title="Итоговая стоимость последнего запуска">{formatKop(finalKop!)}</span>
-      ) : est && est.usd !== null && (
+      ) : !spec?.retired && est && est.usd !== null && (
         <span className="node-price" title={fan ? `${fan} запусков по ${formatRub(est.usd, fx)}. ${priceTitle(est.usd * fan, fx)}` : `Оценка запуска: ${priceTitle(est.usd, fx)}`}>
-          {fan ? <span className="node-fan">×{fan}</span> : null}{est.approx ? "≈ " : ""}{formatRub(est.usd * (fan || 1), fx)}
+          {fan ? <span className="node-fan">×{fan}</span> : null}{est.usesMaxDuration ? "до " : est.approx ? "≈ " : ""}{formatRub(est.usd * (fan || 1), fx)}
         </span>
       )}
     </div>
@@ -159,7 +159,11 @@ export const ModelNode = memo(function ModelNode({ id, data, selected }: NodePro
       wide
       footer={footer}
     >
-      {blocked && (
+      {spec?.retired ? (
+        <div className="node-warning" role="status">
+          Модель снята с каталога. Перетащи новую модель из панели на эту ноду, чтобы снова запускать её.
+        </div>
+      ) : blocked && (
         <div className="node-warning">
           {spec?.vendor} не обслуживает регион сервера. Перетащи на эту ноду модель другого производителя.
         </div>
@@ -200,7 +204,7 @@ export const ModelNode = memo(function ModelNode({ id, data, selected }: NodePro
 
       {spec && spec.params.length > 0 && (
         <div className="params">
-          {spec.params.map((p) => (
+          {spec.params.filter((p) => p.key !== "frame_time" || data.params.which === "time").map((p) => (
             <ParamField key={p.key} spec={p} value={data.params[p.key]} onChange={(v) => setParam(p.key, v)} />
           ))}
         </div>

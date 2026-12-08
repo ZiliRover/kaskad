@@ -35,7 +35,7 @@ function videoShape(e: CatalogEntry): Shape {
   const inputs: PortSpec[] = [PROMPT_PORT];
   if (o.sourceVideo) inputs.push({ key: "source", dtype: "video", label: "Исходное видео", max: 1, min: 1 });
   const frames = e.frameImages ?? [];
-  if (frames.includes("first_frame")) inputs.push({ key: "first_frame", dtype: "image", label: "Первый кадр", max: 1, min: 0 });
+  if (frames.includes("first_frame")) inputs.push({ key: "first_frame", dtype: "image", label: "Первый кадр", max: 1, min: e.requiredInputs?.includes("image") ? 1 : 0 });
   if (frames.includes("last_frame")) inputs.push({ key: "last_frame", dtype: "image", label: "Последний кадр", max: 1, min: 0 });
   if (o.refs?.image) inputs.push({ key: "references", dtype: "image", label: "Референсы", max: o.refs.image, min: 0, hint: "персонаж, стиль" });
   if (o.refs?.video) inputs.push({ key: "ref_videos", dtype: "video", label: "Видео-референсы", max: o.refs.video, min: 0, hint: "движение, камера" });
@@ -50,7 +50,7 @@ function videoShape(e: CatalogEntry): Shape {
   if (dur.length) {
     params.push({
       key: "duration", label: "Длительность", type: "enum",
-      options: dur.map((d) => ({ value: d, label: `${d} сек` })), default: pick(dur, "5", "6", "4"),
+      options: dur.map((d) => ({ value: d, label: d === "-1" ? "Авто" : `${d} сек` })), default: pick(dur, "5", "6", "4"),
     });
   }
   if (e.upscaleFactor) {
@@ -67,7 +67,7 @@ function videoShape(e: CatalogEntry): Shape {
       options: [{ value: "0", label: "Точный" }, { value: "1", label: "Творческий" }], default: "0",
     });
   }
-  if (e.audio) params.push({ key: "generate_audio", label: "Звук", type: "boolean", default: true });
+  if (e.audio) params.push({ key: "generate_audio", label: "Звук", type: "boolean", default: e.audioDefault ?? true });
   if (e.seed) params.push({ key: "seed", label: "Seed", type: "seed" });
 
   return {
@@ -78,7 +78,7 @@ function videoShape(e: CatalogEntry): Shape {
       frames: frames.length > 0,
       refs: !!o.refs?.image,
       mediaRefs: !!(o.refs?.video || o.refs?.audio),
-      audio: !!e.audio,
+      audio: !!(e.audio || o.audioIncluded),
       sourceVideo: !!o.sourceVideo,
     },
   };
@@ -104,8 +104,8 @@ function imageShape(e: CatalogEntry): Shape {
   const q = s.quality?.values ?? [];
   if (q.length) params.push({ key: "quality", label: "Качество", type: "enum", options: opts(q, QUALITY_LABELS), default: pick(q, "medium", "high") });
   const bg = s.background?.values ?? [];
-  if (bg.includes("transparent")) params.push({ key: "background", label: "Фон", type: "enum", options: opts(bg, BACKGROUND_LABELS), default: "auto" });
-  const nMax = Math.min(4, s.n?.max ?? 1);
+  if (bg.includes("transparent")) params.push({ key: "background", label: "Фон", type: "enum", options: opts(bg, BACKGROUND_LABELS), default: pick(bg, "auto", "opaque") });
+  const nMax = Math.min(10, s.n?.max ?? 1);
   if (nMax > 1) {
     const ns = Array.from({ length: nMax }, (_, i) => String(i + 1));
     params.push({ key: "n", label: "Вариантов", type: "enum", options: opts(ns), default: "1" });
@@ -157,14 +157,20 @@ const CAPTION_PARAMS: ParamSpec[] = [
 const TOOLS: ModelSpec[] = [
   {
     id: "kaskad/last-frame", kind: "image", group: "tools", name: "Кадр из видео", vendor: "Каскад",
-    blurb: "Последний кадр ролика: первый кадр следующей сцены", featured: false, promptOptional: true,
+    blurb: "Первый, последний или произвольный кадр ролика", featured: false, promptOptional: true,
     caps: { ...NO_CAPS, sourceVideo: true },
     inputs: [{ key: "video", dtype: "video", label: "Видео", max: 1, min: 1 }],
     params: [{
       key: "which", label: "Какой кадр", type: "enum", default: "last",
-      options: [{ value: "last", label: "Последний" }, { value: "first", label: "Первый" }],
-    }],
+      options: opts(["last", "first", "middle", "time"], { last: "Последний", first: "Первый", middle: "Середина", time: "По времени" }),
+    }, { key: "frame_time", label: "Секунда", type: "text", default: "1", placeholder: "Например, 2.5" }],
     pricing: { type: "free" },
+  },
+  {
+    id: "kaskad/extract-audio", kind: "audio", group: "tools", name: "Извлечь звук", vendor: "Каскад",
+    blurb: "Сохраняет звуковую дорожку ролика как MP3", featured: false, promptOptional: true,
+    caps: NO_CAPS, inputs: [{ key: "video", dtype: "video", label: "Видео", max: 1, min: 1 }],
+    params: [], pricing: { type: "free" },
   },
   {
     id: "kaskad/concat", kind: "video", group: "tools", name: "Склейка видео", vendor: "Каскад",
@@ -307,6 +313,16 @@ const TOOLS: ModelSpec[] = [
 const TEXT_IN: PortSpec = { key: "prompt", dtype: "text", label: "Текст", max: 1, min: 1, hint: "что сказать" };
 const SPEECH: ModelSpec[] = [
   {
+    id: "bytedance-seed/seed-audio-1-5", kind: "audio", group: "audio", name: "Seed Audio 1.5", vendor: "ByteDance",
+    blurb: "Речь, фон и эффекты по описанию или под видео", featured: true, promptOptional: false,
+    caps: NO_CAPS,
+    inputs: [
+      { key: "prompt", dtype: "text", label: "Описание звука", max: 1, min: 0, hint: "речь, атмосфера, эффекты" },
+      { key: "audio_video", dtype: "video", label: "Видео", max: 1, min: 0, hint: "дорожка по ролику" },
+    ],
+    params: [], pricing: { type: "audio-seconds", usdPerSecond: 0.0025, videoUsdPerSecond: 0.015, maxSeconds: 360 },
+  },
+  {
     id: "minimax/speech-2.8-turbo", kind: "audio", group: "audio", name: "MiniMax Speech 2.8", vendor: "MiniMax",
     blurb: "Живая русская озвучка, 8 голосов", featured: true, promptOptional: false,
     caps: NO_CAPS, inputs: [TEXT_IN],
@@ -354,7 +370,7 @@ export const MUSIC_MODELS = new Set(["google/lyria-3-clip-preview", "google/lyri
 
 const FEATURED_RANK = new Map(FEATURED.map((f, i) => [f.id, i]));
 
-export const MODELS: ModelSpec[] = ENTRIES
+const ALL_MODELS: ModelSpec[] = ENTRIES
   .map((e): ModelSpec => {
     const o = OVERRIDES[e.id] ?? {};
     const shape = e.kind === "video" ? videoShape(e) : e.kind === "image" ? imageShape(e) : textShape(e);
@@ -366,6 +382,7 @@ export const MODELS: ModelSpec[] = ENTRIES
       vendor: auto.vendor,
       blurb: o.blurb ?? "",
       featured: FEATURED_RANK.has(e.id),
+      retired: e.retired,
       promptOptional: !!o.promptOptional,
       pricing: e.pricing,
       ...shape,
@@ -379,7 +396,8 @@ export const MODELS: ModelSpec[] = ENTRIES
   })
   .concat(SPEECH, TOOLS);
 
-const BY_ID = new Map(MODELS.map((m) => [m.id, m]));
+export const MODELS = ALL_MODELS.filter((m) => !m.retired);
+const BY_ID = new Map(ALL_MODELS.map((m) => [m.id, m]));
 
 export function getModel(id: string): ModelSpec | undefined {
   return BY_ID.get(id);

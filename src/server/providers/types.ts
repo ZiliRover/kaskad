@@ -34,6 +34,7 @@ export interface SpeechRequest {
   voice: string | null;
   /** voice cloning: a sample of the voice as a data URL */
   sample: string | null;
+  video?: string;
 }
 
 export interface TranscribeResult {

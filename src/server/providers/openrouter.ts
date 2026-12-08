@@ -278,7 +278,11 @@ export const openRouter: Provider = {
 async function speechCall(req: SpeechRequest): Promise<{ audio: Media; costUsd: number | null }> {
   const body: Json = { model: req.model, input: req.text, response_format: "mp3" };
   if (req.voice) body.voice = req.voice;
-  if (req.sample) body.input_references = [{ type: "input_audio", input_audio: { data: req.sample } }];
+  const references = [
+    ...(req.sample ? [{ type: "input_audio", input_audio: { data: req.sample } }] : []),
+    ...(req.video ? [videoRef(req.video)] : []),
+  ];
+  if (references.length) body.input_references = references;
   let r: Response;
   try {
     r = await fetch(`${BASE}/audio/speech`, {

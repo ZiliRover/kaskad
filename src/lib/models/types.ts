@@ -38,6 +38,7 @@ export type PricingSpec =
   | { type: "flat"; usd: number }
   /** speech: billed per character of the text */
   | { type: "chars"; usdPerChar: number }
+  | { type: "audio-seconds"; usdPerSecond: number; videoUsdPerSecond: number; maxSeconds: number }
   /** our own tools run on the server (ffmpeg): no provider bill */
   | { type: "free" };
 
@@ -63,6 +64,7 @@ export interface ModelSpec {
   vendor: string;
   blurb: string;
   featured: boolean;
+  retired?: boolean;
   promptOptional: boolean;
   caps: ModelCaps;
   inputs: PortSpec[];
@@ -83,6 +85,9 @@ export interface CatalogEntry {
   kind: MediaKind;
   /** catalog display name, e.g. "ByteDance: Seedance 2.0" */
   name: string;
+  retired?: boolean;
+  requiredInputs?: string[];
+  audioDefault?: boolean;
   // video
   resolutions?: string[];
   aspectRatios?: string[];

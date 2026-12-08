@@ -41,13 +41,18 @@ async function withTmp<T>(fn: (dir: string) => Promise<T>): Promise<T> {
   try { return await fn(dir); } finally { await rm(dir, { recursive: true, force: true }).catch(() => {}); }
 }
 
-/** First or last frame of a video as PNG. */
-export async function extractFrame(videoPath: string, which: "first" | "last"): Promise<Uint8Array> {
+/** First, last, middle or a frame at an offset in seconds. */
+export async function extractFrame(videoPath: string, which: "first" | "last" | "middle" | number): Promise<Uint8Array> {
+  const total = which === "first" ? 0 : await mediaDuration(videoPath);
+  if (typeof which === "number" && (!Number.isFinite(which) || which < 0 || which >= total)) {
+    throw new ProviderError(`Укажи время кадра от 0 до ${total.toFixed(2)} с`);
+  }
+  const start = which === "last" ? Math.max(0, total - 1) : which === "middle" ? total / 2 : typeof which === "number" ? which : 0;
   return withTmp(async (dir) => {
     const out = path.join(dir, "frame.png");
-    // -sseof seeks from the end; the last decodable frame wins with -update
-    const seek = which === "last" ? ["-sseof", "-0.5"] : [];
-    await exec(FFMPEG, ["-v", "error", ...seek, "-i", videoPath, "-frames:v", "1", "-update", "1", "-y", out]);
+    // Let -update overwrite the PNG for each decoded frame near the end.
+    const limit = which === "last" ? [] : ["-frames:v", "1"];
+    await exec(FFMPEG, ["-v", "error", "-ss", String(start), "-i", videoPath, ...limit, "-threads", "1", "-update", "1", "-y", out]);
     return readFile(out);
   });
 }
@@ -114,11 +119,13 @@ export async function placeholderPng(prompt: string, aspect: string, hue: number
 const H264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
-async function duration(file: string): Promise<number> {
-  const d = Number((await exec(FFPROBE, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file])).trim());
+export async function mediaDuration(file: string): Promise<number> {
+  const d = Number((await exec(FFPROBE, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], 10_000)).trim());
   if (!Number.isFinite(d) || d <= 0) throw new ProviderError("Не удалось определить длину файла");
   return d;
 }
+
+const duration = mediaDuration;
 
 export async function imageSize(file: string): Promise<{ width: number; height: number }> {
   const v = await exec(FFPROBE, ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", file]);
@@ -269,11 +276,16 @@ export interface Word { word: string; start: number; end: number }
 
 /** The clip's sound as a small mono MP3 for speech recognition; null when there is none. */
 export async function extractSpeech(video: string): Promise<Uint8Array | null> {
+  return extractAudio(video, true);
+}
+
+export async function extractAudio(video: string, forSpeech = false): Promise<Uint8Array | null> {
   const { audio } = await probe(video);
   if (!audio) return null;
   return withTmp(async (dir) => {
     const out = path.join(dir, "speech.mp3");
-    await exec(FFMPEG, ["-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k", "-y", out]);
+    const quality = forSpeech ? ["-ac", "1", "-ar", "16000", "-b:a", "32k"] : ["-b:a", "192k"];
+    await exec(FFMPEG, ["-v", "error", "-i", video, "-map", "0:a:0", "-vn", "-c:a", "libmp3lame", ...quality, "-y", out]);
     return readFile(out);
   });
 }

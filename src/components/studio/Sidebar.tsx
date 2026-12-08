@@ -5,6 +5,7 @@ import { LibraryRow } from "./Library";
 import { useReactFlow } from "@xyflow/react";
 import { useEffect, useMemo, useState } from "react";
 import { formatRub } from "@/lib/money";
+import { PALETTE_PRIORITY } from "@/lib/models/curation";
 import { estimate } from "@/lib/models/pricing";
 import { MODELS, defaultParams, isBlocked } from "@/lib/models/registry";
 import type { ModelCaps, ModelGroup, ModelSpec } from "@/lib/models/types";
@@ -26,6 +27,13 @@ const MODEL_GROUPS: { id: ModelGroup; title: string }[] = [
 ];
 
 const DEFAULT_OPEN: SectionId[] = ["inputs", "library", "video", "image", "tools"];
+const QUICK_GROUPS = [
+  { id: "video", title: "Видео" },
+  { id: "image", title: "Картинки" },
+  { id: "audio", title: "Звук" },
+] as const;
+const PALETTE_RANK = new Map<string, number>(PALETTE_PRIORITY.map((id, rank) => [id, rank]));
+const SHORTLIST_SIZE = 6;
 
 /** Filters answer "what do I need this model to take or do". */
 const FILTERS: { key: keyof ModelCaps; label: string }[] = [
@@ -62,7 +70,7 @@ function Section({ id, title, icon, count, open, onToggle, children }: {
   open: boolean; onToggle: (id: SectionId) => void; children: React.ReactNode;
 }) {
   return (
-    <section className={`palette${open ? " is-open" : ""}`}>
+    <section id={`palette-${id}`} className={`palette${open ? " is-open" : ""}`}>
       <button type="button" className="side-title" aria-expanded={open} onClick={() => onToggle(id)}>
         <CaretRightIcon size={10} weight="bold" className="side-caret" aria-hidden />
         {icon}
@@ -111,6 +119,15 @@ export function Sidebar() {
     return next;
   });
 
+  const jumpTo = (id: SectionId) => {
+    if (!open.includes(id)) toggle(id);
+    requestAnimationFrame(() => {
+      const section = document.getElementById(`palette-${id}`);
+      section?.querySelector("button")?.focus({ preventScroll: true });
+      section?.scrollIntoView({ block: "start" });
+    });
+  };
+
   // drag the right edge to resize; double-click resets
   const startResize = (e: React.PointerEvent) => {
     e.preventDefault();
@@ -142,7 +159,11 @@ export function Sidebar() {
 
   const q = query.trim().toLowerCase();
   const narrowing = q.length > 0 || filters.length > 0;
-  const matches = MODELS.filter((m) =>
+  const catalog = useMemo(() => [...MODELS].sort((a, b) =>
+    Number(isBlocked(a.id, blocked)) - Number(isBlocked(b.id, blocked)) ||
+    (PALETTE_RANK.get(a.id) ?? PALETTE_RANK.size) - (PALETTE_RANK.get(b.id) ?? PALETTE_RANK.size)
+  ), [blocked]);
+  const matches = catalog.filter((m) =>
     (!q || `${m.name} ${m.vendor} ${m.id} ${m.blurb}`.toLowerCase().includes(q))
     && filters.every((f) => hasCap(m, f)));
 
@@ -168,6 +189,13 @@ export function Sidebar() {
           );
         })}
       </div>
+      {!narrowing && (
+        <div className="filters" role="group" aria-label="Быстрый переход к моделям">
+          {QUICK_GROUPS.map(({ id, title }) => (
+            <button type="button" className="chip" key={id} aria-controls={`palette-${id}`} onClick={() => jumpTo(id)}>{title}</button>
+          ))}
+        </div>
+      )}
 
       <div className="palette-scroll">
         {!narrowing && (
@@ -197,8 +225,8 @@ export function Sidebar() {
           if (!all.length) return null;
           const isOpen = narrowing || open.includes(g.id);
           const showAll = narrowing || expanded[g.id] || g.id === "tools";
-          const featured = all.filter((m) => m.featured);
-          const shown = showAll ? all : featured.length ? featured : all.slice(0, 4);
+          const shortlist = all.slice(0, SHORTLIST_SIZE);
+          const shown = showAll ? all : shortlist;
           const hidden = all.length - shown.length;
           const GIcon = GROUP_ICONS[g.id];
           return (
@@ -237,9 +265,9 @@ export function Sidebar() {
                   Показать ещё {hidden}
                 </button>
               )}
-              {!narrowing && expanded[g.id] && g.id !== "tools" && featured.length > 0 && (
+              {!narrowing && expanded[g.id] && g.id !== "tools" && all.length > shortlist.length && (
                 <button type="button" className="show-more" onClick={() => setExpanded((x) => ({ ...x, [g.id]: false }))}>
-                  Только популярные
+                  Свернуть до подборки
                 </button>
               )}
             </Section>

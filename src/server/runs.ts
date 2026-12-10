@@ -9,8 +9,8 @@ import { canReadFile } from "./access";
 import { addHold, balanceKop, holdKop } from "./billing";
 import { db, jobs, outputs, runs } from "./db";
 import { getFx } from "./fx";
-import { blockedVendors } from "./providers";
-import { storagePath } from "./storage";
+import { blockedVendors, providerMode } from "./providers";
+import { FRAME_INSTEAD_OF_VIDEO, NO_PUBLIC_LINK, publicBaseUrl, storagePath } from "./storage";
 import { mediaDuration } from "./tools";
 
 export type CreateRunResult =
@@ -74,6 +74,25 @@ export async function createRun(
       };
     }
     if (!plan.jobs.length) return { ok: false as const, nodeId: targets[0] ?? "", error: "Нода уже генерируется" };
+
+    // Видео и аудио провайдер скачивает сам — по публичной https-ссылке. Без PUBLIC_BASE_URL
+    // обработчик всё равно откажется, но уже после постановки в очередь: остановим запуск
+    // раньше, до резерва денег, и подскажем обход через кадр из видео. В mock-режиме
+    // ссылки не нужны.
+    if (providerMode() === "live" && !publicBaseUrl()) {
+      const needsLink = plan.jobs.find((pj) => {
+        const spec = getModel(pj.modelId)!;
+        const keys = spec.pricing.type === "audio-seconds" ? ["audio_video"]
+          : pj.kind === "video" ? ["source", "ref_videos", "ref_audio"] : [];
+        return keys.some((key) => (pj.input.ports[key]?.length ?? 0) > 0);
+      });
+      if (needsLink) {
+        return {
+          ok: false as const, nodeId: needsLink.nodeId,
+          error: `${NO_PUBLIC_LINK} Запуск остановлен до оплаты. ${FRAME_INSTEAD_OF_VIDEO}`,
+        };
+      }
+    }
 
     // Measure uploads before reserving. For upstream jobs whose output can change,
     // the planner reserves against the model's limit, and the worker checks the actual file.

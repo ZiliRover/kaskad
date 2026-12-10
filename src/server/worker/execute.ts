@@ -9,7 +9,7 @@ import { clipKey } from "@/lib/graph/types";
 import { db, jobs, outputs, type JobRow } from "../db";
 import { getProvider, providerMode, ProviderError } from "../providers";
 import { DEFAULT_CRITERIA, judge } from "../judge";
-import { asDataUrl, mimeForKey, newKey, putFile, readStored, signedFileUrl, storagePath } from "../storage";
+import { asDataUrl, FRAME_INSTEAD_OF_VIDEO, mimeForKey, newKey, NO_PUBLIC_LINK, putFile, readStored, signedFileUrl, storagePath } from "../storage";
 import {
   addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, wordsFromText,
   type CaptionStyle, type SubtitleStyle, type Word,
@@ -126,7 +126,7 @@ async function resolveLinks(job: JobRow, refs: InputRef[] = []): Promise<string[
   return keys.map((k) => {
     const url = signedFileUrl(k);
     // fail before submitting: nothing is billed
-    if (!url) throw new InputError("Видео и аудио на вход провайдер скачивает по ссылке, а у сервера нет публичного https-адреса. Задай PUBLIC_BASE_URL или отключи эти входы.");
+    if (!url) throw new InputError(`${NO_PUBLIC_LINK} ${FRAME_INSTEAD_OF_VIDEO}`);
     return url;
   });
 }

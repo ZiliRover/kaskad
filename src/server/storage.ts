@@ -103,6 +103,18 @@ export function signedFileUrl(key: string, ttlSec = 3 * 60 * 60): string | null 
   return `${base}${fileUrl(key)}?exp=${exp}&sig=${signature(key, exp)}`;
 }
 
+/**
+ * Видео и аудио провайдер скачивает сам, по публичной https-ссылке. Серверу без
+ * PUBLIC_BASE_URL отдать такую ссылку не из чего, поэтому запуски с такими входами
+ * останавливаются до оплаты. Текст общий для сервера и воркера.
+ */
+export const NO_PUBLIC_LINK =
+  "Видео и аудио провайдер принимает только по публичной https-ссылке, а у сервера её нет — задай PUBLIC_BASE_URL.";
+
+/** Десктопу без публичного адреса остаётся кадр: картинка уходит провайдеру inline. */
+export const FRAME_INSTEAD_OF_VIDEO =
+  "Если модель принимает картинку, сделай кадр нодой «Кадр из видео» и подай его как первый кадр или референс.";
+
 /** true = valid, false = present but invalid/expired */
 export function checkSignature(key: string, exp: string | null, sig: string | null): boolean {
   if (!exp || !sig) return false;

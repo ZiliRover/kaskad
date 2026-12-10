@@ -76,14 +76,20 @@ const KNOWN: { test: RegExp; message: string; retry?: boolean }[] = [
     message: "Видео и аудио провайдер принимает только по публичной https-ссылке. Задай PUBLIC_BASE_URL у сервера.",
   },
   {
-    // the model's own backend failed mid-job (seen with FLUX: "poll returned 422 … corrupted image input" on a text-only prompt)
-    test: /poll returned \d{3}|corrupted image input|upstream (error|failure)/i,
-    message: "Модель дала сбой на своей стороне. Запусти ещё раз; если повторится, выбери другую модель.",
-    retry: true,
-  },
-  {
     test: /SensitiveContent|content.?(policy|moderation)|safety (system|filter)|flagged/i,
     message: "Провайдер отклонил запрос по правилам контента. Измени промт или входные картинки.",
+  },
+  {
+    /*
+     * Сбой на стороне провайдера модели. Встречается у видео: задача ByteDance (Seedance)
+     * завершается со статусом failed и текстом вида "Internal Server Error Request id: 0217…".
+     * Запрос тут ни при чём: тот же самый запрос, отправленный чуть позже, проходит.
+     * Правило стоит после контентного: провайдер приписывает request id и к модерации,
+     * и к 429 — их нельзя показывать как «модель упала».
+     */
+    test: /poll returned \d{3}|corrupted image input|upstream (error|failure)|internal server error|internal error/i,
+    message: "Модель упала на стороне провайдера (это не ошибка запроса). Запусти ещё раз: неудачная генерация не списывает деньги. Если повторяется — смени настройки или модель.",
+    retry: true,
   },
 ];
 
@@ -231,6 +237,11 @@ export const openRouter: Provider = {
     if (s === "completed") return { state: "done", costUsd: cost(d) };
     if (s === "failed" || s === "cancelled" || s === "expired") {
       const raw = providerMessage(d);
+      if (raw) {
+        // в журнал — с request id провайдера, но без подписанных ссылок и длинных хвостов
+        const safe = raw.replace(/([?&]sig=)[^&\s]+/gi, "$1…").slice(0, 500);
+        console.warn(`[openrouter] видео-задача ${externalId}: ${s} — ${safe}`);
+      }
       return { state: "failed", error: humanize(raw) ?? `Генерация не удалась${raw ? `: ${innerMessage(raw)}` : ""}` };
     }
     return { state: "pending" };

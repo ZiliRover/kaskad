@@ -41,6 +41,30 @@ async function withTmp<T>(fn: (dir: string) => Promise<T>): Promise<T> {
   try { return await fn(dir); } finally { await rm(dir, { recursive: true, force: true }).catch(() => {}); }
 }
 
+/**
+ * Провайдеры не принимают на вход слишком маленькое видео: ByteDance Seedance требует
+ * не меньше 407 696 пикселей в кадре ("video pixel count… must be greater than or equal
+ * to 407696"). Увеличиваем клип с сохранением пропорций, звука и длительности;
+ * если разрешения уже хватает — null, файл не трогаем.
+ */
+export async function upscaleVideo(file: string, minPixels: number): Promise<Uint8Array | null> {
+  const { width, height } = await probe(file);
+  if (width * height >= minPixels) return null;
+  // запас 2%: высота округляется до чётной и может чуть уменьшиться
+  const target = minPixels * 1.02;
+  const w = Math.ceil(Math.sqrt((target * width) / height) / 2) * 2;
+  return withTmp(async (dir) => {
+    const out = path.join(dir, "upscaled.mp4");
+    await exec(FFMPEG, [
+      "-v", "error", "-i", file,
+      "-vf", `scale=${w}:-2:flags=lanczos`,
+      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+      "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-y", out,
+    ], 10 * 60_000);
+    return readFile(out);
+  });
+}
+
 /** First, last, middle or a frame at an offset in seconds. */
 export async function extractFrame(videoPath: string, which: "first" | "last" | "middle" | number): Promise<Uint8Array> {
   const total = which === "first" ? 0 : await mediaDuration(videoPath);

@@ -76,6 +76,11 @@ const KNOWN: { test: RegExp; message: string; retry?: boolean }[] = [
     message: "Видео и аудио провайдер принимает только по публичной https-ссылке. Задай PUBLIC_BASE_URL у сервера.",
   },
   {
+    // Seedance: "the parameter video pixel count ... must be greater than or equal to 407696"
+    test: /video pixel count/i,
+    message: "Видео-референс слишком маленький для модели: нужно не меньше 407 696 пикселей в кадре (например, 480×854).",
+  },
+  {
     test: /SensitiveContent|content.?(policy|moderation)|safety (system|filter)|flagged/i,
     message: "Провайдер отклонил запрос по правилам контента. Измени промт или входные картинки.",
   },

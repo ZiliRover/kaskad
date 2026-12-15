@@ -10,9 +10,9 @@ import { db, jobs, outputs, type JobRow } from "../db";
 import { getProvider, providerMode, ProviderError } from "../providers";
 import { publicFileUrl, publicUploadEnabled } from "../public-files";
 import { DEFAULT_CRITERIA, judge } from "../judge";
-import { asDataUrl, FRAME_INSTEAD_OF_VIDEO, mimeForKey, newKey, NO_PUBLIC_LINK, putFile, readStored, signedFileUrl, storagePath } from "../storage";
+import { asDataUrl, FRAME_INSTEAD_OF_VIDEO, mimeForKey, newKey, NO_PUBLIC_LINK, putFile, readStored, signedFileUrl, statStored, storagePath } from "../storage";
 import {
-  addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, wordsFromText,
+  addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, upscaleVideo, wordsFromText,
   type CaptionStyle, type SubtitleStyle, type Word,
 } from "../tools";
 import { completeJob, failJob, heartbeat, isCanceled } from "./queue";
@@ -135,6 +135,28 @@ async function resolveLinks(job: JobRow, refs: InputRef[] = []): Promise<string[
     }
     return url;
   }));
+}
+
+/** Видео-референсы Seedance: провайдер требует не меньше 407 696 пикселей в кадре. */
+const SEEDANCE_MIN_PIXELS = 407_696;
+
+/**
+ * Маленький видео-референс для Seedance увеличиваем локально и отдаём провайдеру
+ * копию: ключ выводится из исходного, так что один файл увеличивается один раз.
+ */
+async function fitRefVideos(job: JobRow, refs: InputRef[] = []): Promise<InputRef[]> {
+  if (!job.modelId.startsWith("bytedance/seedance-") || !refs.length) return refs;
+  const keys = await resolveKeys(job, refs);
+  const fitted = await Promise.all(keys.map(async (key) => {
+    const ext = path.extname(key);
+    const upKey = `uploads/${job.graphId}/${path.basename(key, ext)}-up${SEEDANCE_MIN_PIXELS}${ext}`;
+    if (await statStored(upKey)) return upKey;
+    const bytes = await upscaleVideo(storagePath(key), SEEDANCE_MIN_PIXELS);
+    if (!bytes) return key;
+    await putFile(upKey, bytes);
+    return upKey;
+  }));
+  return fitted.map((key) => ({ type: "file", key }));
 }
 
 /** Local file paths of media inputs, for tools that work on disk. */
@@ -364,7 +386,7 @@ async function run(job: JobRow) {
     const [last] = await resolveMedia(job, ports.last_frame);
     const [source] = await resolveLinks(job, ports.source);
     const refImages = await resolveMedia(job, ports.references);
-    const refVideos = await resolveLinks(job, ports.ref_videos);
+    const refVideos = await resolveLinks(job, await fitRefVideos(job, ports.ref_videos));
     const refAudio = await resolveLinks(job, ports.ref_audio);
     if (await isCanceled(job.id)) return;
     ({ externalId } = await provider.submitVideo({

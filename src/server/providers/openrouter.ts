@@ -61,7 +61,7 @@ function providerMessage(data: Json | null): string | null {
 const KNOWN: { test: RegExp; message: string; retry?: boolean }[] = [
   {
     test: /PrivacyInformation|may contain real person/i,
-    message: "Модель не принимает кадры, похожие на фото реального человека (фильтр приватности провайдера). Возьми стилизованный кадр или другую модель: Kling, Wan, Hailuo.",
+    message: "Модель не принимает кадры, похожие на фото реального человека (фильтр приватности провайдера). Для готового видео с актёрами правь сам ролик в Runway Aleph 2 — он сохраняет лица и игру; либо возьми стилизованный кадр или модель без такого фильтра: Wan, Hailuo.",
   },
   {
     test: /Blocked by Google|not available in your (country|region)|unsupported.?(country|region|location)/i,

@@ -61,6 +61,26 @@ export function ParamField({ spec, value, onChange }: Props) {
     );
   }
 
+  if (spec.type === "seconds") {
+    // пустое значение у «длительности» значит «до конца»
+    const shown = value === "all" || value === undefined || value === null ? "" : String(value);
+    return (
+      <label className="param">
+        <span className="param-label">{spec.label}</span>
+        <input
+          className="field nodrag"
+          inputMode="decimal"
+          value={shown}
+          placeholder={spec.placeholder ?? "0"}
+          onChange={(e) => {
+            const v = e.target.value.replace(",", ".").replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+            onChange(v === "" && spec.allowAll ? "all" : v);
+          }}
+        />
+      </label>
+    );
+  }
+
   return (
     <label className="param">
       <span className="param-label">{spec.label}</span>

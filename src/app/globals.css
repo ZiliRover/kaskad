@@ -1197,6 +1197,25 @@ button.side-title:hover { color: var(--text-2); }
 .tl-trim span { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); text-align: right; }
 .tl-total { font-size: 11.5px; color: var(--text-2); padding: 2px 2px 0; }
 
+/* ---------------------------------------------------------------- visual trim */
+
+.trim { display: flex; flex-direction: column; gap: 6px; }
+.trim-video { width: 100%; max-height: 200px; border-radius: var(--r-ctl); background: var(--media-bg); display: block; }
+.trim-bar { position: relative; height: 26px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); cursor: ew-resize; touch-action: none; user-select: none; }
+.trim-bar:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.trim-bar.is-dragging { border-color: var(--accent-line); }
+.trim-sel { position: absolute; top: 0; bottom: 0; background: var(--accent-soft); border-left: 1px solid var(--accent-line); border-right: 1px solid var(--accent-line); pointer-events: none; }
+.trim-head { position: absolute; top: -4px; bottom: -4px; width: 10px; margin-left: -5px; border-radius: 4px; background: var(--accent-strong); box-shadow: 0 0 0 2px var(--panel); cursor: ew-resize; }
+.trim-now { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; opacity: .8; }
+.trim-buttons { display: flex; gap: 4px; flex-wrap: wrap; }
+.trim-buttons .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+.trim-times { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--text-2); }
+.trim-times b { font-family: var(--mono); font-weight: 500; color: var(--text); }
+.trim-ranges { display: flex; flex-direction: column; gap: 4px; }
+.trim-ranges label { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); }
+.trim-ranges input[type=range] { accent-color: var(--accent); width: 100%; }
+.trim-hint { font-size: 11px; color: var(--text-3); line-height: 1.35; margin: 0; }
+
 /* director */
 .agent-tabs { display: flex; gap: 4px; padding: 3px; border-radius: var(--r-ctl); background: var(--panel-2); border: 1px solid var(--line); }
 .agent-tabs button { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }

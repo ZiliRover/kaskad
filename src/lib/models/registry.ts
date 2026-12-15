@@ -146,6 +146,9 @@ export const TOOL_PREFIX = "kaskad/";
 
 const enumParam = (key: string, label: string, def: string, options: [string, string][]): ParamSpec =>
   ({ key, label, type: "enum", default: def, options: options.map(([value, l]) => ({ value, label: l })) });
+/** Секунды числом: «2» или «2.5»; allowAll — пустое поле значит «до конца ролика». */
+const secondsParam = (key: string, label: string, def: string, opts: { allowAll?: boolean; placeholder?: string } = {}): ParamSpec =>
+  ({ key, label, type: "seconds", default: def, ...opts });
 const ASPECT_PARAM = enumParam("aspect", "Формат", "9:16", [["9:16", "9:16"], ["3:4", "3:4"], ["4:5", "4:5"], ["1:1", "1:1"], ["16:9", "16:9"]]);
 const FILL_PARAM = enumParam("fill", "Лишнее место", "crop", [["crop", "Обрезать края"], ["blur", "Размытый фон"]]);
 const CAPTION_PARAMS: ParamSpec[] = [
@@ -186,8 +189,8 @@ const TOOLS: ModelSpec[] = [
     caps: { ...NO_CAPS, sourceVideo: true },
     inputs: [{ key: "video", dtype: "video", label: "Видео", max: 1, min: 1 }],
     params: [
-      enumParam("start", "Начало", "0", [["0", "с 0 с"], ["0.5", "с 0,5 с"], ["1", "с 1 с"], ["2", "с 2 с"], ["3", "с 3 с"], ["5", "с 5 с"], ["8", "с 8 с"], ["10", "с 10 с"]]),
-      enumParam("length", "Длительность", "all", [["all", "до конца"], ["1", "1 с"], ["2", "2 с"], ["3", "3 с"], ["4", "4 с"], ["5", "5 с"], ["8", "8 с"], ["10", "10 с"], ["15", "15 с"]]),
+      secondsParam("start", "Начало, с", "0"),
+      secondsParam("length", "Длительность, с", "all", { allowAll: true, placeholder: "до конца" }),
     ],
     pricing: { type: "free" },
   },

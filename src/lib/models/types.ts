@@ -8,7 +8,9 @@ export type ParamSpec =
   | { key: string; label: string; type: "enum"; options: { value: string; label: string }[]; default: string }
   | { key: string; label: string; type: "boolean"; default: boolean }
   | { key: string; label: string; type: "seed" }
-  | { key: string; label: string; type: "text"; placeholder?: string; default: string };
+  | { key: string; label: string; type: "text"; placeholder?: string; default: string }
+  /** seconds, typed by hand: «2.5»; allowAll = пустое поле значит «до конца» */
+  | { key: string; label: string; type: "seconds"; default: string; allowAll?: boolean; placeholder?: string };
 
 export interface PortSpec {
   key: string;

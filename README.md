@@ -128,6 +128,7 @@ Requirements: Node.js 20+, and `ffmpeg`/`ffprobe` on `PATH` for the video tools.
 - **Add a model:** drag it from the left panel onto the canvas. Search by name or filter by what you need: frames, references, video/audio references, sound, variants.
 - **Swap a model:** drag another model of the same kind onto an existing node. Wires and compatible settings are kept.
 - **Bring your files:** drop images, videos or audio anywhere on the canvas, or paste them with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
+- **Trim a clip visually:** the trim node plays its input video; drag along the bar to scrub, «Начало здесь» / «Конец здесь» put the in and out where the playhead is, the sliders below fine-tune them, and the seconds fields stay editable for exact values.
 - **Start from a template:** *Templates* in the header adds a ready chain next to your work: product card and video, cards for a whole catalogue, idea → frame → video, character from references, two-scene video, restyle an image, video upscale.
 - **Or describe it:** *Собрать* in the header builds the chain for you.
 - **Share it:** the project menu turns the current project into an app with a link.

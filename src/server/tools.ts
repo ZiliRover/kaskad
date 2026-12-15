@@ -65,6 +65,30 @@ export async function upscaleVideo(file: string, minPixels: number): Promise<Uin
   });
 }
 
+/**
+ * Провайдеры ограничивают частоту кадров входного видео: Alibaba (HappyWan) требует
+ * средний fps от 24 до 60, а кино бывает 23.976. Перекодируем в 24 (или в 30, если
+ * частота выше потолка); если уже в диапазоне — null, файл не трогаем.
+ */
+export async function fitVideoFps(file: string, min: number, max: number): Promise<Uint8Array | null> {
+  const raw = await exec(FFPROBE, ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", file], 10_000);
+  const [a, b] = raw.trim().split("/").map(Number);
+  const fps = b ? a / b : a;
+  // частоту не прочитать — не трогаем файл, пусть решает провайдер
+  if (!Number.isFinite(fps) || fps <= 0 || (fps >= min && fps <= max)) return null;
+  const target = fps < min ? min : 30;
+  return withTmp(async (dir) => {
+    const out = path.join(dir, "fps.mp4");
+    await exec(FFMPEG, [
+      "-v", "error", "-i", file,
+      "-vf", `fps=${target}`,
+      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+      "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-y", out,
+    ], 10 * 60_000);
+    return readFile(out);
+  });
+}
+
 /** First, last, middle or a frame at an offset in seconds. */
 export async function extractFrame(videoPath: string, which: "first" | "last" | "middle" | number): Promise<Uint8Array> {
   const total = which === "first" ? 0 : await mediaDuration(videoPath);

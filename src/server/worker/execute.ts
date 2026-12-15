@@ -12,7 +12,7 @@ import { publicFileUrl, publicUploadEnabled } from "../public-files";
 import { DEFAULT_CRITERIA, judge } from "../judge";
 import { asDataUrl, FRAME_INSTEAD_OF_VIDEO, mimeForKey, newKey, NO_PUBLIC_LINK, putFile, readStored, signedFileUrl, statStored, storagePath } from "../storage";
 import {
-  addAudio, burnSubtitles, caption, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, upscaleVideo, wordsFromText,
+  addAudio, burnSubtitles, caption, fitVideoFps, forMarketplace, montage, concatVideos, extractAudio, extractFrame, extractSpeech, mediaDuration, reframe, speedVideo, trimVideo, upscaleVideo, wordsFromText,
   type CaptionStyle, type SubtitleStyle, type Word,
 } from "../tools";
 import { completeJob, failJob, heartbeat, isCanceled } from "./queue";
@@ -141,22 +141,34 @@ async function resolveLinks(job: JobRow, refs: InputRef[] = []): Promise<string[
 const SEEDANCE_MIN_PIXELS = 407_696;
 
 /**
- * Маленький видео-референс для Seedance увеличиваем локально и отдаём провайдеру
- * копию: ключ выводится из исходного, так что один файл увеличивается один раз.
+ * Видео-референс приводим к требованиям провайдера: Seedance — не меньше 407 696
+ * пикселей в кадре, HappyWan — средний fps от 24 до 60 (киношные 23.976 не проходят).
+ * Копия живёт под ключом, выведенным из исходного, так что один файл готовится один раз.
  */
 async function fitRefVideos(job: JobRow, refs: InputRef[] = []): Promise<InputRef[]> {
-  if (!job.modelId.startsWith("bytedance/seedance-") || !refs.length) return refs;
+  if (!refs.length) return refs;
+  const seedance = job.modelId.startsWith("bytedance/seedance-");
+  const happywan = job.modelId.startsWith("alibaba/happywan");
+  if (!seedance && !happywan) return refs;
   const keys = await resolveKeys(job, refs);
   const fitted = await Promise.all(keys.map(async (key) => {
-    const ext = path.extname(key);
-    const upKey = `uploads/${job.graphId}/${path.basename(key, ext)}-up${SEEDANCE_MIN_PIXELS}${ext}`;
-    if (await statStored(upKey)) return upKey;
-    const bytes = await upscaleVideo(storagePath(key), SEEDANCE_MIN_PIXELS);
-    if (!bytes) return key;
-    await putFile(upKey, bytes);
-    return upKey;
+    let k = key;
+    if (seedance) k = await derivedVideo(job, k, `up${SEEDANCE_MIN_PIXELS}`, (f) => upscaleVideo(f, SEEDANCE_MIN_PIXELS));
+    if (happywan) k = await derivedVideo(job, k, "fps24", (f) => fitVideoFps(f, 24, 60));
+    return k;
   }));
   return fitted.map((key) => ({ type: "file", key }));
+}
+
+/** Готовит производный файл под ключом `…-<tag>.<ext>`; повторно не перекодирует. */
+async function derivedVideo(job: JobRow, key: string, tag: string, make: (file: string) => Promise<Uint8Array | null>): Promise<string> {
+  const ext = path.extname(key);
+  const outKey = `uploads/${job.graphId}/${path.basename(key, ext)}-${tag}${ext}`;
+  if (await statStored(outKey)) return outKey;
+  const bytes = await make(storagePath(key));
+  if (!bytes) return key;
+  await putFile(outKey, bytes);
+  return outKey;
 }
 
 /** Local file paths of media inputs, for tools that work on disk. */

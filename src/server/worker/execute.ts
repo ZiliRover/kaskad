@@ -380,23 +380,30 @@ async function run(job: JobRow) {
   const videoRefs = [...(ports.source ?? []), ...(ports.ref_videos ?? [])];
   const inputVideoSeconds = job.externalId ? job.input.submittedInputVideoSeconds
     : limit !== undefined ? await measure(videoRefs, limit) : undefined;
-  let externalId = job.externalId;
-  if (!externalId) {
+  let externalId: string = job.externalId ?? "";
+  let videoParams = params;
+  let editRetry = false;
+  const submit = async (): Promise<string> => {
     const [first] = await resolveMedia(job, ports.first_frame);
     const [last] = await resolveMedia(job, ports.last_frame);
     const [source] = await resolveLinks(job, ports.source);
     const refImages = await resolveMedia(job, ports.references);
     const refVideos = await resolveLinks(job, await fitRefVideos(job, ports.ref_videos));
     const refAudio = await resolveLinks(job, ports.ref_audio);
-    if (await isCanceled(job.id)) return;
-    ({ externalId } = await provider.submitVideo({
-      model: job.modelId, prompt, params,
+    if (await isCanceled(job.id)) return "";
+    const r = await provider.submitVideo({
+      model: job.modelId, prompt, params: videoParams,
       firstFrame: first ?? null,
       lastFrame: last ?? null,
       sourceVideo: source ?? null,
       refImages, refVideos, refAudio,
-    }));
-    await heartbeat(job.id, externalId, inputVideoSeconds);
+    });
+    await heartbeat(job.id, r.externalId, inputVideoSeconds);
+    return r.externalId;
+  };
+  if (!externalId) {
+    externalId = await submit();
+    if (!externalId) return;
   }
   const deadline = (job.startedAt?.getTime() ?? Date.now()) + VIDEO_DEADLINE_MS;
   while (Date.now() < deadline) {
@@ -411,7 +418,27 @@ async function run(job: JobRow) {
       if (e instanceof ProviderError && e.retryable) continue; // transient: keep polling
       throw e;
     }
-    if (poll.state === "failed") throw new ProviderError(poll.error);
+    if (poll.state === "failed") {
+      // Seedance сам решает по промту, что задача — видеомонтаж исходника. У монтажа
+      // свои правила: исходник 4–30 с, а формат и длительность результата берутся от
+      // него (ratio adaptive, duration -1). Если отказ именно про это, повторяем один
+      // раз с подходящими параметрами. Слишком короткий исходник не починить —
+      // объясняем человеку, что взять фрагмент длиной 4–30 с.
+      if (!editRetry && /task as video editing/i.test(poll.error ?? "")) {
+        if (/video_url`?\s+is\s+[\d.]+\s+seconds/i.test(poll.error ?? "")) {
+          throw new InputError("Seedance понял задачу как видеомонтаж исходного видео. Для монтажа исходник должен быть от 4 до 30 секунд, а формат и длительность результата берутся от него. Возьми фрагмент исходника длиной 4–30 с.");
+        }
+        editRetry = true;
+        const next = { ...videoParams };
+        delete next.aspect_ratio;
+        next.duration = "-1";
+        videoParams = next;
+        externalId = await submit();
+        if (!externalId) return;
+        continue;
+      }
+      throw new ProviderError(poll.error);
+    }
     if (poll.state === "done") {
       if (canceled && poll.costUsd !== null && provider.mode === "live") {
         await completeJob(job, [], poll.costUsd);
@@ -419,7 +446,7 @@ async function run(job: JobRow) {
       }
       const media = await provider.downloadVideo(externalId);
       const key = await store(job, media.bytes, media.mime);
-      const auto = Number(params.duration) === -1;
+      const auto = Number(videoParams.duration) === -1;
       const timedReference = limit !== undefined && videoRefs.length > 0;
       const needsMeasuredPrice = auto || timedReference;
       let cost = billable(job, poll.costUsd);
@@ -427,7 +454,7 @@ async function run(job: JobRow) {
         const actualInput = inputVideoSeconds ?? (timedReference ? await measure(videoRefs, limit).catch(() => undefined) : undefined);
         const outputSeconds = auto ? await mediaDuration(storagePath(key)).catch(() => undefined) : undefined;
         cost = (auto && outputSeconds === undefined) || (timedReference && actualInput === undefined)
-          ? null : estimate(spec, { params, inputCounts, inputVideoSeconds: actualInput, outputSeconds }).usd;
+          ? null : estimate(spec, { params: videoParams, inputCounts, inputVideoSeconds: actualInput, outputSeconds }).usd;
       }
       await completeJob(job, [{ fileKey: key, mime: media.mime }], cost);
       return;

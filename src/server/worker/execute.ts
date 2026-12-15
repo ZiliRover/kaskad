@@ -8,6 +8,7 @@ import path from "node:path";
 import { clipKey } from "@/lib/graph/types";
 import { db, jobs, outputs, type JobRow } from "../db";
 import { getProvider, providerMode, ProviderError } from "../providers";
+import { publicFileUrl, publicUploadEnabled } from "../public-files";
 import { DEFAULT_CRITERIA, judge } from "../judge";
 import { asDataUrl, FRAME_INSTEAD_OF_VIDEO, mimeForKey, newKey, NO_PUBLIC_LINK, putFile, readStored, signedFileUrl, storagePath } from "../storage";
 import {
@@ -123,12 +124,17 @@ async function resolveMedia(job: JobRow, refs: InputRef[] = []): Promise<string[
 async function resolveLinks(job: JobRow, refs: InputRef[] = []): Promise<string[]> {
   const keys = await resolveKeys(job, refs);
   if (providerMode() === "mock") return [];
-  return keys.map((k) => {
-    const url = signedFileUrl(k);
+  return Promise.all(keys.map(async (k) => {
+    // свой подписанный адрес, а без PUBLIC_BASE_URL — временная публичная ссылка
+    const url = signedFileUrl(k) ?? await publicFileUrl(k);
     // fail before submitting: nothing is billed
-    if (!url) throw new InputError(`${NO_PUBLIC_LINK} ${FRAME_INSTEAD_OF_VIDEO}`);
+    if (!url) {
+      throw new InputError(publicUploadEnabled()
+        ? "Не удалось выложить видео или аудио во временное публичное хранилище. Проверь интернет и запусти ещё раз."
+        : `${NO_PUBLIC_LINK} ${FRAME_INSTEAD_OF_VIDEO}`);
+    }
     return url;
-  });
+  }));
 }
 
 /** Local file paths of media inputs, for tools that work on disk. */

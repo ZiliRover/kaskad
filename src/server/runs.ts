@@ -10,6 +10,7 @@ import { addHold, balanceKop, holdKop } from "./billing";
 import { db, jobs, outputs, runs } from "./db";
 import { getFx } from "./fx";
 import { blockedVendors, providerMode } from "./providers";
+import { publicUploadEnabled } from "./public-files";
 import { FRAME_INSTEAD_OF_VIDEO, NO_PUBLIC_LINK, publicBaseUrl, storagePath } from "./storage";
 import { mediaDuration } from "./tools";
 
@@ -75,11 +76,11 @@ export async function createRun(
     }
     if (!plan.jobs.length) return { ok: false as const, nodeId: targets[0] ?? "", error: "Нода уже генерируется" };
 
-    // Видео и аудио провайдер скачивает сам — по публичной https-ссылке. Без PUBLIC_BASE_URL
-    // обработчик всё равно откажется, но уже после постановки в очередь: остановим запуск
-    // раньше, до резерва денег, и подскажем обход через кадр из видео. В mock-режиме
-    // ссылки не нужны.
-    if (providerMode() === "live" && !publicBaseUrl()) {
+    // Видео и аудио провайдер скачивает сам — по публичной https-ссылке. Свою даёт
+    // PUBLIC_BASE_URL, а без него файл на время заливается на публичный хостинг
+    // (public-files.ts). Если выключено и то и другое, останавливаем запуск до оплаты
+    // и подсказываем обход через кадр из видео. В mock-режиме ссылки не нужны.
+    if (providerMode() === "live" && !publicBaseUrl() && !publicUploadEnabled()) {
       const needsLink = plan.jobs.find((pj) => {
         const spec = getModel(pj.modelId)!;
         const keys = spec.pricing.type === "audio-seconds" ? ["audio_video"]
@@ -89,7 +90,7 @@ export async function createRun(
       if (needsLink) {
         return {
           ok: false as const, nodeId: needsLink.nodeId,
-          error: `${NO_PUBLIC_LINK} Запуск остановлен до оплаты. ${FRAME_INSTEAD_OF_VIDEO}`,
+          error: `${NO_PUBLIC_LINK} Запуск остановлен до оплаты: задай PUBLIC_BASE_URL или убери KASKAD_PUBLIC_UPLOAD=0. ${FRAME_INSTEAD_OF_VIDEO}`,
         };
       }
     }

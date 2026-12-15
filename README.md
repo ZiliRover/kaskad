@@ -108,6 +108,7 @@ Requirements: Node.js 20+, and `ffmpeg`/`ffprobe` on `PATH` for the video tools.
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `ffmpeg` / `ffprobe` | custom ffmpeg location |
 | `BLOCKED_VENDORS` | | vendors that refuse the server's region, e.g. `google` from Russia; their models are marked unavailable |
 | `PUBLIC_BASE_URL` | | public https address of the server; providers download video/audio inputs by signed link |
+| `KASKAD_PUBLIC_UPLOAD` | `1` | `0` forbids the temporary public upload of video/audio inputs used when there is no `PUBLIC_BASE_URL` (the Windows app) |
 | `FILE_URL_SECRET` | derived | secret for those signed links |
 | `ADMIN_EMAILS` | | operators: generate without a balance limit and see the OpenRouter balance instead of their own |
 | `PRICE_MARKUP` | `1.5` | user price = provider cost × Central Bank rate × markup |
@@ -184,7 +185,7 @@ This is the core of the product. A live run on real models (GPT Image 2 → Seed
 
 - **Google models are blocked from Russia** ("Blocked by Google AI Studio"): Nano Banana, Veo and Gemini need a generation server abroad. Set `BLOCKED_VENDORS=google` meanwhile; OpenAI, Anthropic, ByteDance, Alibaba and others work.
 - **Seedance refuses frames that look like a real person** (provider privacy filter). The studio explains this on the node and suggests stylized frames or other models.
-- **Video and audio inputs need a public https server address.** Providers accept them only as links, not inline files; without `PUBLIC_BASE_URL` those runs stop before anything is billed.
+- **Video and audio inputs need a public https link.** Providers accept them only as links, not inline files. With `PUBLIC_BASE_URL` the server signs its own links; without it (the Windows app) the input file is uploaded to a temporary public host for an hour and the provider gets that link (verified with Seedance 2.5 through OpenRouter). `KASKAD_PUBLIC_UPLOAD=0` forbids the upload — then such runs stop before anything is billed, and the node suggests taking a frame instead.
 - **Payments are wired, not yet live.** Robokassa needs a shop (self-employed status works) and a public https address for its Result URL; until then top-ups are off in production. Receipts for "Мой налог" come from Robokassa's Robochecks: each payment carries a receipt line "Пополнение баланса сервиса Каскад".
 - **Reference limits for video models are estimates.** OpenRouter doesn't publish them; providers report an error on the node if a limit is exceeded.
 - **Marketplace cards, live:** 11 products (phone-style photos, one worn by a person), 77 slides on GPT Image 2: every slide rendered, Russian text clean, the product and the person kept across a set. A slide costs about $0.06 at provider prices (the reference photo is billed as ~3400 input tokens, now in the estimate); a set of 7 takes 2.5-5 minutes with four jobs at a time (`WORKER_CONCURRENCY`). The first run showed the planner inventing sizes and the image model adding its own labels; the planner now uses only facts from the description and forbids any other text on the image.
